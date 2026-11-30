@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رفيق المسلم</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+    :root {
+      --bg-main: #080d1f;
+      --bg-card: #101935;
+      --bg-soft: #18254d;
+      --text-main: #fdf8eb;
+      --text-muted: #c9bfa3;
+      --accent: #f59e0b;
+      --accent-strong: #d97706;
+      --gold: #fbbf24;
+      --border: rgba(251, 191, 36, 0.22);
+      --radius: 18px;
+    }
+
+    body[data-theme="ramadan-night"] {
+      --bg-main: #080d1f;
+      --bg-card: #101935;
+      --bg-soft: #18254d;
+      --text-main: #fdf8eb;
+      --text-muted: #c9bfa3;
+      --accent: #f59e0b;
+      --accent-strong: #d97706;
+      --gold: #fbbf24;
+      --border: rgba(251, 191, 36, 0.22);
+    }
+
+    body[data-theme="ramadan-emerald"] {
+      --bg-main: #061815;
+      --bg-card: #0c2924;
+      --bg-soft: #133b34;
+      --text-main: #f7f4e9;
+      --text-muted: #b7d4c8;
+      --accent: #eab308;
+      --accent-strong: #0d9488;
+      --gold: #fde047;
+      --border: rgba(250, 204, 21, 0.22);
+    }
+
+    body[data-theme="ramadan-dawn"] {
+      --bg-main: #180b24;
+      --bg-card: #261238;
+      --bg-soft: #361b4f;
+      --text-main: #fff7ed;
+      --text-muted: #e2c6d8;
+      --accent: #fb923c;
+      --accent-strong: #c2410c;
+      --gold: #fcd34d;
+      --border: rgba(251, 146, 60, 0.24);
+    }
+
+    body[data-theme="royal-gold"] {
+      --bg-main: #140e05;
+      --bg-card: #221809;
+      --bg-soft: #33240e;
+      --text-main: #fffbeb;
+      --text-muted: #dfd0a8;
+      --accent: #eab308;
+      --accent-strong: #b45309;
+      --gold: #fde047;
+      --border: rgba(250, 204, 21, 0.26);
+    }
+
+    body[data-card-shape="sharp"] {
+      --radius: 6px;
+    }
+
+    body[data-card-shape="glass"] {
+      --radius: 22px;
+      --border: rgba(251, 191, 36, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(251, 191, 36, 0.14), transparent 35%),
+        radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.1), transparent 40%),
+        radial-gradient(circle at top right, var(--bg-soft), var(--bg-main) 68%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-radius 0.25s ease;
+    }
+
+    body[data-card-shape="glass"] .app-card {
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg-card) 80%, transparent);
+    }
+
+    .soft-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 4px);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.32); }
+      50% { box-shadow: 0 0 26px 5px rgba(251, 191, 36, 0.22); }
+    }
+
+    @keyframes swayLantern {
+      0%, 100% { transform: rotate(-7deg) translateY(0); }
+      50% { transform: rotate(7deg) translateY(3px); }
+    }
+
+    @keyframes lanternGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.55)); }
+      50% { filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.95)); }
+    }
+
+    @keyframes twinkleMoon {
+      0%, 100% { transform: scale(1) rotate(-3deg); filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45)); }
+      50% { transform: scale(1.09) rotate(5deg); filter: drop-shadow(0 0 22px rgba(253, 224, 71, 0.9)); }
+    }
+
+    @keyframes starDrift {
+      0% { transform: translateY(-10px) scale(0.85); opacity: 0.2; }
+      50% { transform: translateY(14px) scale(1.15); opacity: 1; }
+      100% { transform: translateY(-10px) scale(0.85); opacity: 0.2; }
+    }
+
+    @keyframes shootingLight {
+      0% { transform: translate(110vw, -10vh) rotate(-25deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      60% { opacity: 0.7; }
+      100% { transform: translate(-25vw, 65vh) rotate(-25deg); opacity: 0; }
+    }
+
+    @keyframes auraWave {
+      0%, 100% { transform: scale(0.95); opacity: 0.35; }
+      50% { transform: scale(1.08); opacity: 0.75; }
+    }
+
+    @keyframes floatingOrbs {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.4; }
+      50% { transform: translateY(-28px) translateX(14px) scale(1.25); opacity: 0.9; }
+    }
+
+    @keyframes borderShimmer {
+      0% { border-color: rgba(251, 191, 36, 0.22); }
+      50% { border-color: rgba(253, 224, 71, 0.85); }
+      100% { border-color: rgba(251, 191, 36, 0.22); }
+    }
+
+    body[data-anim="float"] .anim-target {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    body[data-anim="pulse"] .anim-target {
+      animation: pulseGold 2.6s ease-in-out infinite;
+    }
+
+    body[data-anim="none"] .anim-target,
+    body[data-anim="none"] .decor-item {
+      animation: none !important;
+    }
+
+    .lantern-decor {
+      position: fixed;
+      top: 0;
+      left: 16px;
+      z-index: 30;
+      pointer-events: none;
+      transform-origin: top center;
+      animation: swayLantern 3.2s ease-in-out infinite, lanternGlow 2.4s ease-in-out infinite;
+      display: none;
+    }
+
+    .lantern-decor-right {
+      position: fixed;
+      top: 0;
+      left: 76px;
+      z-index: 29;
+      pointer-events: none;
+      transform-origin: top center;
+      animation: swayLantern 3.9s ease-in-out infinite reverse, lanternGlow 2.8s ease-in-out infinite;
+      display: none;
+    }
+
+    .crescent-decor {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 30;
+      pointer-events: none;
+      animation: twinkleMoon 3.8s ease-in-out infinite;
+      display: none;
+    }
+
+    .stars-decor {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      display: none;
+    }
+
+    .stars-decor span {
+      position: absolute;
+      color: #fde047;
+      font-size: 14px;
+      animation: starDrift 3.6s ease-in-out infinite;
+    }
+
+    .meteor-decor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, #fde047, rgba(251, 191, 36, 0));
+      box-shadow: 0 0 12px #fde047;
+      z-index: 25;
+      pointer-events: none;
+      display: none;
+      animation: shootingLight 6.5s linear infinite;
+    }
+
+    .aura-decor {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 480px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.25), transparent 70%);
+      z-index: 15;
+      pointer-events: none;
+      display: none;
+      animation: auraWave 4.5s ease-in-out infinite;
+    }
+
+    .orbs-decor {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      pointer-events: none;
+      display: none;
+    }
+
+    .orbs-decor i {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fef08a, rgba(245, 158, 11, 0.1));
+      animation: floatingOrbs 5s ease-in-out infinite;
+    }
+
+    body.show-lantern .lantern-decor,
+    body.show-lantern .lantern-decor-right {
+      display: block;
+    }
+
+    body.show-crescent .crescent-decor {
+      display: block;
+    }
+
+    body.show-stars .stars-decor {
+      display: block;
+    }
+
+    body.show-gold-glow .app-card {
+      animation: pulseGold 2.8s ease-in-out infinite;
+    }
+
+    body.show-meteor .meteor-decor {
+      display: block;
+    }
+
+    body.show-aura .aura-decor {
+      display: block;
+    }
+
+    body.show-orbs .orbs-decor {
+      display: block;
+    }
+
+    body.show-border-shimmer .app-card {
+      animation: borderShimmer 2.6s ease-in-out infinite;
+    }
+
+    .custom-banner-bg {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      max-width: 92vw;
+      text-align: center;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body data-theme="ramadan-night" data-anim="float" data-card-shape="rounded">
+  <!-- أنيميشن الفانوس الرمضاني المزدوج والهلال والنجوم من المتجر -->
+  <div class="lantern-decor decor-item" aria-hidden="true">
+    <svg width="54" height="92" viewBox="0 0 64 104" fill="none">
+      <line x1="32" y1="0" x2="32" y2="18" stroke="#fbbf24" stroke-width="2.5" />
+      <circle cx="32" cy="21" r="4" stroke="#fde047" stroke-width="2" />
+      <path d="M18 32C18 27.58 24.27 24 32 24C39.73 24 46 27.58 46 32H18Z" fill="#d97706" />
+      <rect x="20" y="32" width="24" height="40" rx="10" fill="#fef08a" fill-opacity="0.28" stroke="#fbbf24" stroke-width="2.5" />
+      <circle cx="32" cy="52" r="8" fill="#fde047" />
+      <path d="M22 72H42L46 79H18L22 72Z" fill="#b45309" />
+      <line x1="32" y1="79" x2="32" y2="94" stroke="#fde047" stroke-width="2" />
+    </svg>
+  </div>
+
+  <div class="lantern-decor-right decor-item" aria-hidden="true">
+    <svg width="40" height="72" viewBox="0 0 64 104" fill="none">
+      <line x1="32" y1="0" x2="32" y2="16" stroke="#fbbf24" stroke-width="2.5" />
+      <path d="M18 30C18 25.58 24.27 22 32 22C39.73 22 46 25.58 46 30H18Z" fill="#b45309" />
+      <rect x="20" y="30" width="24" height="36" rx="10" fill="#fde047" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2.5" />
+      <circle cx="32" cy="48" r="7" fill="#fef08a" />
+      <path d="M22 66H42L46 73H18L22 66Z" fill="#92400e" />
+    </svg>
+  </div>
+
+  <div class="crescent-decor decor-item" aria-hidden="true">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <path d="M44 41.5C33.5 41.5 25 33 25 22.5C25 16.4 27.9 11 32.3 7.5C21.6 8.3 13 17.3 13 28.3C13 40 22.4 49.5 34.1 49.5C42.2 49.5 49.2 45 52.8 38.4C49.7 40.4 47 41.5 44 41.5Z" fill="#fbbf24" />
+      <circle cx="46" cy="14" r="2.8" fill="#fde047" />
+      <circle cx="53" cy="24" r="2" fill="#fef3c7" />
+      <circle cx="41" cy="24" r="1.6" fill="#fde68a" />
+    </svg>
+  </div>
+
+  <div class="stars-decor decor-item" aria-hidden="true">
+    <span style="top: 8%; right: 22%; animation-delay: 0s;">✦</span>
+    <span style="top: 14%; left: 26%; animation-delay: 0.7s;">★</span>
+    <span style="top: 28%; right: 8%; animation-delay: 1.3s;">✦</span>
+    <span style="top: 42%; left: 6%; animation-delay: 1.9s;">★</span>
+    <span style="top: 65%; right: 12%; animation-delay: 0.4s;">✦</span>
+    <span style="top: 76%; left: 15%; animation-delay: 1.1s;">★</span>
+  </div>
+
+  <div class="meteor-decor decor-item" aria-hidden="true"></div>
+  <div class="aura-decor decor-item" aria-hidden="true"></div>
+  <div class="orbs-decor decor-item" aria-hidden="true">
+    <i style="bottom: 15%; right: 14%; animation-delay: 0s;"></i>
+    <i style="bottom: 25%; left: 18%; animation-delay: 1.2s;"></i>
+    <i style="bottom: 40%; right: 28%; animation-delay: 2.1s;"></i>
+    <i style="bottom: 55%; left: 32%; animation-delay: 0.8s;"></i>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <!-- منطقة تسجيل الدخول وإنشاء الحساب المستقلة بالكامل -->
+  <div id="authGateScreen" class="min-h-screen flex items-center justify-center px-4 py-8">
+    <div class="app-card w-full max-w-xl p-6 sm:p-8 space-y-6 anim-target">
+      <div class="flex items-center justify-between gap-3 border-b pb-4" style="border-color: var(--border);">
+        <div class="flex items-center gap-3">
+          <img src="https://placehold.co/96x96/0f766e/ffffff?text=ر" alt="شعار رفيق المسلم"
+            onerror="this.src='https://placehold.co/96x96/0f766e/ffffff?text=ر'"
+            class="w-12 h-12 rounded-full object-cover border-2 border-amber-400" />
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold" style="color: var(--gold);">رفيق المسلم</h1>
+            <p id="authScreenDates" class="text-xs" style="color: var(--text-muted);">جاري تحميل التاريخ...</p>
+          </div>
+        </div>
+        <div class="flex gap-1.5">
+          <button id="modeLoginBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white" style="background: var(--accent-strong);">دخول</button>
+          <button id="modeRegisterBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold soft-box">حساب جديد</button>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <h2 id="authHeadingTitle" class="text-lg sm:text-xl font-extrabold">مرحلة تسجيل الدخول</h2>
+        <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+          أدخل اليوزر نيم الفريد (غير مكرر) وكلمة المرور للوصول إلى التطبيق والمنافسة مع أصدقائك.
+        </p>
+      </div>
+
+      <form id="authForm" class="space-y-4">
+        <div>
+          <label for="authUsername" class="block text-xs sm:text-sm font-bold mb-1.5" style="color: var(--text-muted);">اليوزر نيم (Username)</label>
+          <input id="authUsername" type="text" required placeholder="مثال: عبدالرحمن أو omar_dev"
+            class="w-full px-4 py-3 rounded-xl soft-box text-sm outline-none focus:ring-2" />
+        </div>
+        <div>
+          <label for="authPassword" class="block text-xs sm:text-sm font-bold mb-1.5" style="color: var(--text-muted);">كلمة المرور</label>
+          <input id="authPassword" type="password" required placeholder="4 أحرف على الأقل"
+            class="w-full px-4 py-3 rounded-xl soft-box text-sm outline-none focus:ring-2" />
+        </div>
+        <button id="authSubmitBtn" type="submit" class="w-full py-3 px-4 rounded-xl font-extrabold text-sm sm:text-base text-white"
+          style="background: var(--accent-strong);">دخول إلى التطبيق</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- منطقة التطبيق الرئيسية (تظهر فقط بعد تسجيل الدخول) -->
+  <div id="mainAppShell" class="hidden max-w-6xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+    <!-- الشريط العلوي -->
+    <header id="mainHeaderCard" class="app-card custom-banner-bg p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 anim-target">
+      <div class="flex items-center gap-3">
+        <img id="headerAvatar" src="https://placehold.co/112x112/0f766e/ffffff?text=ر" alt="صورة الحساب"
+          onerror="this.src='https://placehold.co/112x112/0f766e/ffffff?text=ر'"
+          class="w-12 h-12 rounded-full object-cover border-2 border-amber-400 shrink-0" />
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-extrabold" style="color: var(--gold);">رفيق المسلم</h1>
+            <span id="headerBadge" class="soft-box px-2.5 py-0.5 text-xs font-bold">زائر</span>
+          </div>
+          <p id="headerDates" class="text-xs mt-0.5" style="color: var(--text-muted);">جاري تحميل التاريخ...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="soft-box px-3.5 py-2 text-center">
+          <div class="text-[11px]" style="color: var(--text-muted);">رصيد التوكنز</div>
+          <div id="headerTokens" class="text-base sm:text-lg font-extrabold" style="color: var(--gold);">0 🪙</div>
+        </div>
+        <button id="authActionBtn" type="button" class="px-4 py-2.5 rounded-xl font-bold text-sm text-white transition"
+          style="background: var(--accent-strong);">حسابي</button>
+      </div>
+    </header>
+
+    <!-- شريط التنقل المقسّم إلى مجموعات واضحة: العبادات، التخصيص والاجتماعي، الإدارة -->
+    <nav class="app-card p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-md soft-box" style="color: var(--text-muted);">العبادات والوقت</span>
+          <button data-tab="prayers" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap text-white" style="background: var(--accent-strong);">🕌 الصلاة والأذان</button>
+          <button data-tab="quran" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap soft-box">📖 القرآن الكريم</button>
+          <button data-tab="tasbeeh" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap soft-box">📿 السبحة والتوكنز</button>
+          <button data-tab="calendar" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap soft-box">📅 الهجري والميلادي</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-md soft-box" style="color: var(--text-muted);">المجتمع والتخصيص</span>
+          <button data-tab="store" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap soft-box">🛍️ المتجر والصور</button>
+          <button data-tab="friends" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap soft-box">👥 الأصدقاء والمنافسة</button>
+          <button data-tab="profile" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap soft-box">⚙️ الحساب والصورة</button>
+          <button id="ownerTabBtn" data-tab="owner" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap soft-box hidden" style="border-color: var(--gold); color: var(--gold);">👑 تحكم الأونر</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 1. تبويب الصلاة والأذان -->
+    <section id="tab-prayers" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="app-card p-5 lg:col-span-2 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style="border-color: var(--border);">
+            <div>
+              <h2 class="text-lg font-extrabold">مواقيت الصلاة (نظام 12 ساعة)</h2>
+              <p id="prayerCityLabel" class="text-xs" style="color: var(--text-muted);">المدينة الحالية: خميس مشيط</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="liveClock12" class="soft-box px-3 py-1.5 text-xs font-extrabold" style="color: var(--gold);">--:--:--</span>
+              <select id="citySelect" class="px-3.5 py-2 rounded-xl soft-box text-sm font-bold outline-none">
+                <option value="خميس مشيط" selected>خميس مشيط</option>
+                <option value="أبها">أبها</option>
+                <option value="الرياض">الرياض</option>
+                <option value="جدة">جدة</option>
+                <option value="مكة المكرمة">مكة المكرمة</option>
+                <option value="المدينة المنورة">المدينة المنورة</option>
+                <option value="الدمام">الدمام</option>
+                <option value="القاهرة">القاهرة</option>
+                <option value="الإسكندرية">الإسكندرية</option>
+                <option value="دبي">دبي</option>
+                <option value="عمّان">عمّان</option>
+                <option value="الدوحة">الدوحة</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="prayerTimesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+
+          <div class="soft-box p-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs" style="color: var(--text-muted);">الصلاة القادمة</div>
+              <div id="nextPrayerName" class="text-base font-extrabold" style="color: var(--gold);">—</div>
+            </div>
+            <div class="text-left">
+              <div class="text-xs" style="color: var(--text-muted);">الوقت المتبقي</div>
+              <div id="nextPrayerCountdown" class="text-lg font-extrabold tracking-wider">00:00:00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- مشغل الأذان بصوت المشايخ الحقيقي -->
+        <div class="app-card p-5 space-y-4">
+          <div class="border-b pb-2.5" style="border-color: var(--border);">
+            <h2 class="text-lg font-extrabold">🔊 الأذان بصوت المؤذن الحقيقي</h2>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+              أذان بشري حقيقي كامل من «الله أكبر» إلى «لا إله إلا الله» بأصوات المشايخ.
+            </p>
+          </div>
+
+          <audio id="adhanAudio" preload="auto"></audio>
+
+          <div>
+            <label for="sheikhSelect" class="block text-xs font-bold mb-1.5" style="color: var(--text-muted);">اختر صوت المؤذن</label>
+            <select id="sheikhSelect" class="w-full px-3.5 py-2.5 rounded-xl soft-box text-sm font-bold outline-none">
+              <option value="alafasy" selected>الشيخ مشاري راشد العفاسي — أذان كامل</option>
+              <option value="makkah">أذان الحرم المكي الشريف — المؤذن علي ملا</option>
+              <option value="qatami">الشيخ ناصر القطامي — أذان خاشع</option>
+              <option value="abdulbasit">الشيخ عبدالباسط عبدالصمد — أذان أصيل</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="playAdhanBtn" type="button" class="py-2.5 px-3 rounded-xl font-bold text-sm text-white" style="background: var(--accent-strong);">▶ تشغيل الأذان</button>
+            <button id="stopAdhanBtn" type="button" class="py-2.5 px-3 rounded-xl font-bold text-sm soft-box">⏹ إيقاف</button>
+          </div>
+
+          <div id="adhanLyricsBox" class="soft-box p-3 text-center text-xs sm:text-sm font-extrabold hidden" style="color: var(--gold); border-color: var(--gold);">
+            اللهُ أكبرُ اللهُ أكبرُ، اللهُ أكبرُ اللهُ أكبرُ...
+          </div>
+
+          <label class="soft-box p-3 flex items-center justify-between gap-2 cursor-pointer text-xs sm:text-sm font-bold">
+            <span>تشغيل الأذان تلقائياً عند دخول الوقت</span>
+            <input id="autoAdhanToggle" type="checkbox" class="w-4 h-4 accent-amber-500" />
+          </label>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1" style="color: var(--text-muted);">
+              <span>مستوى الصوت</span>
+              <span id="volumePercent">85%</span>
+            </div>
+            <input id="adhanVolume" type="range" min="0" max="1" step="0.05" value="0.85" class="w-full accent-amber-500" />
+          </div>
+
+          <div id="adhanStatus" class="soft-box p-3 text-xs font-bold" style="color: var(--text-muted);">الحالة: جاهز — الشيخ مشاري راشد العفاسي</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- خانة قراءة القرآن الكريم -->
+    <section id="tab-quran" class="tab-panel hidden space-y-4">
+      <div class="app-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style="border-color: var(--border);">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold" style="color: var(--gold);">📖 مصحف رفيق المسلم</h2>
+            <p id="quranSurahMeta" class="text-xs" style="color: var(--text-muted);">اختر سورة للقراءة والتدبر</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="quranSurahSelect" class="px-3.5 py-2 rounded-xl soft-box text-sm font-bold outline-none"></select>
+            <button id="quranPrevSurahBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold soft-box">السابقة</button>
+            <button id="quranNextSurahBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold soft-box">التالية</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 soft-box p-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold" style="color: var(--text-muted);">حجم الخط:</span>
+            <button id="quranFontSmallerBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold soft-box">أ-</button>
+            <button id="quranFontLargerBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold soft-box">أ+</button>
+          </div>
+          <button id="quranCompleteSurahBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-white" style="background: var(--accent-strong);">
+            ✓ أتممت قراءة السورة (+15 🪙)
+          </button>
+        </div>
+
+        <div id="quranVersesBox" class="soft-box p-4 sm:p-6 leading-loose text-right space-y-2" style="font-size: 22px;">
+          جاري تحميل السورة...
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. تبويب السبحة والتوكنز -->
+    <section id="tab-tasbeeh" class="tab-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="app-card p-5 space-y-4 text-center">
+          <h2 class="text-lg font-extrabold">السبحة الإلكترونية وكسب التوكنز</h2>
+          <select id="dhikrPhraseSelect" class="w-full px-3.5 py-2.5 rounded-xl soft-box text-sm font-bold outline-none">
+            <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
+            <option value="سبحان الله العظيم">سبحان الله العظيم</option>
+            <option value="الحمد لله رب العالمين">الحمد لله رب العالمين</option>
+            <option value="لا إله إلا الله وحده لا شريك له">لا إله إلا الله وحده لا شريك له</option>
+            <option value="اللهم صل وسلم على نبينا محمد">اللهم صل وسلم على نبينا محمد</option>
+            <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+          </select>
+
+          <div id="dhikrDisplay" class="soft-box p-4 text-lg font-extrabold" style="color: var(--gold);">سبحان الله وبحمده</div>
+          <div id="tasbeehCounterValue" class="text-5xl font-extrabold py-2">0</div>
+          <p class="text-xs" style="color: var(--text-muted);">كل تسبيحة = +1 توكن، وكل 33 تسبيحة = +10 توكن مكافأة!</p>
+
+          <div class="flex gap-3 justify-center pt-2">
+            <button id="tasbeehTapBtn" class="px-7 py-3 rounded-2xl font-extrabold text-base text-white shadow-lg" style="background: var(--accent-strong);">سبّح الآن (+1 🪙)</button>
+            <button id="tasbeehResetBtn" class="px-4 py-3 rounded-2xl font-bold text-sm soft-box">تصفير</button>
+          </div>
+        </div>
+
+        <div class="app-card p-5 space-y-3">
+          <h2 class="text-lg font-extrabold">إحصائياتك السريعة</h2>
+          <div class="soft-box p-3.5 flex justify-between text-sm">
+            <span style="color: var(--text-muted);">اليوزر نيم</span>
+            <strong id="statUsername">غير مسجل</strong>
+          </div>
+          <div class="soft-box p-3.5 flex justify-between text-sm">
+            <span style="color: var(--text-muted);">إجمالي التسبيحات</span>
+            <strong id="statTasbeeh">0</strong>
+          </div>
+          <div class="soft-box p-3.5 flex justify-between text-sm">
+            <span style="color: var(--text-muted);">رصيد التوكنز</span>
+            <strong id="statTokens" style="color: var(--gold);">0 🪙</strong>
+          </div>
+          <div class="soft-box p-3.5 flex justify-between text-sm">
+            <span style="color: var(--text-muted);">عدد الأصدقاء</span>
+            <strong id="statFriends">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. تبويب التقويم الهجري والميلادي -->
+    <section id="tab-calendar" class="tab-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="app-card p-5 space-y-4">
+          <h2 class="text-lg font-extrabold">التقويم الهجري والميلادي</h2>
+          <div class="soft-box p-4 space-y-2">
+            <div class="text-xs" style="color: var(--text-muted);">التاريخ الهجري</div>
+            <div id="hijriFullDate" class="text-lg font-extrabold" style="color: var(--gold);">—</div>
+          </div>
+          <div class="soft-box p-4 space-y-2">
+            <div class="text-xs" style="color: var(--text-muted);">التاريخ الميلادي</div>
+            <div id="gregorianFullDate" class="text-lg font-extrabold">—</div>
+          </div>
+          <div class="flex items-center justify-between gap-2 soft-box p-3">
+            <span class="text-xs font-bold">ضبط فارق الهجري (أيام):</span>
+            <div class="flex items-center gap-2">
+              <button id="hijriMinusBtn" class="px-3 py-1 rounded-lg soft-box font-bold">-</button>
+              <span id="hijriOffsetVal" class="font-extrabold text-sm">0</span>
+              <button id="hijriPlusBtn" class="px-3 py-1 rounded-lg soft-box font-bold">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card p-5 space-y-4">
+          <h2 class="text-lg font-extrabold">محول التاريخ السريع</h2>
+          <div>
+            <label for="converterDateInput" class="block text-xs font-bold mb-1.5" style="color: var(--text-muted);">اختر تاريخاً ميلادياً لمعرفة مقابله الهجري</label>
+            <input id="converterDateInput" type="date" class="w-full px-3.5 py-2.5 rounded-xl soft-box text-sm outline-none" />
+          </div>
+          <div id="convertedHijriResult" class="soft-box p-4 text-sm font-bold" style="color: var(--gold);">اختر تاريخاً لعرض النتيجة</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. تبويب المتجر والصور والأنيميشن -->
+    <section id="tab-store" class="tab-panel hidden">
+      <div class="app-card p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style="border-color: var(--border);">
+          <div>
+            <h2 class="text-lg font-extrabold">🌙 متجر رمضان والتخصيص بالتوكنز</h2>
+            <p class="text-xs" style="color: var(--text-muted);">اختر الألوان الرمضانية، الفوانيس المتحركة، الهلال والنجوم، أو الصور الرمزية.</p>
+          </div>
+          <div id="storeBalance" class="soft-box px-4 py-2 text-sm font-extrabold" style="color: var(--gold);">0 🪙</div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="storeFilterBar">
+          <button data-store-cat="all" class="store-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white" style="background: var(--accent-strong);">الكل</button>
+          <button data-store-cat="theme" class="store-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold soft-box">🎨 ألوان رمضانية</button>
+          <button data-store-cat="anim" class="store-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold soft-box">✨ أنيميشن وزينة</button>
+          <button data-store-cat="shape" class="store-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold soft-box">🪟 شكل البطاقات</button>
+          <button data-store-cat="avatar" class="store-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold soft-box">🖼️ صور رمزية</button>
+        </div>
+
+        <div id="storeItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 5. تبويب الأصدقاء والمنافسة باليوزر نيم -->
+    <section id="tab-friends" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="app-card p-5 space-y-4">
+          <h2 class="text-lg font-extrabold">إضافة صديق باليوزر نيم</h2>
+          <p class="text-xs" style="color: var(--text-muted);">
+            أدخل اليوزر نيم الدقيق لصديقك (بدون تشابه أسماء) لإضافته إلى قائمة أصدقائك والمنافسة معه.
+          </p>
+          <form id="addFriendForm" class="flex gap-2">
+            <input id="friendUsernameInput" type="text" required placeholder="اكتب اليوزر نيم الدقيق للصديق"
+              class="flex-1 px-3.5 py-2.5 rounded-xl soft-box text-sm outline-none" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl font-bold text-sm text-white shrink-0" style="background: var(--accent-strong);">إضافة</button>
+          </form>
+
+          <div class="space-y-2 pt-2">
+            <div class="text-xs font-bold" style="color: var(--text-muted);">قائمة الأصدقاء</div>
+            <div id="friendsListBox" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="app-card p-5 space-y-3">
+          <h2 class="text-lg font-extrabold">🏆 لوحة المنافسة والمتصدرين</h2>
+          <p class="text-xs" style="color: var(--text-muted);">الترتيب حسب إجمالي التسبيحات والتوكنز بينك وبين أصدقائك.</p>
+          <div id="leaderboardBox" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. تبويب الحساب والصورة الشخصية -->
+    <section id="tab-profile" class="tab-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="app-card p-5 space-y-4">
+          <h2 class="text-lg font-extrabold">بيانات الحساب والصور بمزاجك</h2>
+          <div id="profileBannerPreview" class="flex items-center gap-4 soft-box custom-banner-bg p-4">
+            <img id="profileAvatarPreview" src="https://placehold.co/112x112/0f766e/ffffff?text=ر" alt="صورة الحساب"
+              onerror="this.src='https://placehold.co/112x112/0f766e/ffffff?text=ر'"
+              class="w-20 h-20 rounded-full object-cover border-2 border-amber-400 shrink-0" />
+            <div class="space-y-1">
+              <div id="profileUsernameText" class="text-lg font-extrabold">غير مسجل</div>
+              <div id="profileRoleText" class="text-xs font-bold" style="color: var(--gold);">—</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="avatarUploadInput" class="block text-xs font-bold" style="color: var(--text-muted);">1. رفع صورة شخصية من جهازك</label>
+            <input id="avatarUploadInput" type="file" accept="image/*" class="w-full text-xs soft-box p-2.5 rounded-xl cursor-pointer" />
+          </div>
+
+          <div class="space-y-2">
+            <label for="customAvatarUrlInput" class="block text-xs font-bold" style="color: var(--text-muted);">2. أو ضع رابط صورة شخصية بمزاجك (URL)</label>
+            <div class="flex gap-2">
+              <input id="customAvatarUrlInput" type="url" placeholder="https://example.com/my-photo.jpg"
+                class="flex-1 px-3.5 py-2.5 rounded-xl soft-box text-xs sm:text-sm outline-none" />
+              <button id="applyAvatarUrlBtn" type="button" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white shrink-0"
+                style="background: var(--accent-strong);">تطبيق الصورة</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="customBannerUrlInput" class="block text-xs font-bold" style="color: var(--text-muted);">3. أو ضع رابط صورة خلفية للبطاقة بمزاجك</label>
+            <div class="flex gap-2">
+              <input id="customBannerUrlInput" type="url" placeholder="https://example.com/banner.jpg"
+                class="flex-1 px-3.5 py-2.5 rounded-xl soft-box text-xs sm:text-sm outline-none" />
+              <button id="applyBannerUrlBtn" type="button" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white shrink-0"
+                style="background: var(--accent-strong);">تطبيق الخلفية</button>
+              <button id="clearBannerBtn" type="button" class="px-3 py-2.5 rounded-xl font-bold text-xs soft-box shrink-0">إزالة</button>
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button id="logoutBtn" type="button" class="px-4 py-2.5 rounded-xl font-bold text-sm soft-box">تسجيل الخروج</button>
+            <button id="deleteSelfBtn" type="button" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-red-600 text-white">حذف حسابي</button>
+          </div>
+        </div>
+
+        <div class="app-card p-5 space-y-3">
+          <h2 class="text-lg font-extrabold">قواعد اليوزر نيم والحسابات</h2>
+          <ul class="text-xs sm:text-sm space-y-2 leading-relaxed" style="color: var(--text-muted);">
+            <li>• كل حساب له <strong style="color: var(--text-main);">يوزر نيم فريد</strong> لا يمكن تكراره أو تشابهه.</li>
+            <li>• استخدم اليوزر نيم الخاص بصديقك لإضافته مباشرة إلى قائمة المنافسة.</li>
+            <li>• يمكنك تخصيص صورتك الشخصية وخلفية بطاقتك من الإعدادات أو المتجر.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. لوحة تحكم الإدارة الحصرية -->
+    <section id="tab-owner" class="tab-panel hidden">
+      <div class="app-card p-5 space-y-4" style="border-color: var(--gold);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold" style="color: var(--gold);">👑 لوحة التحكم الخاصة</h2>
+            <p class="text-xs" style="color: var(--text-muted);">تحكم كامل في جميع الحسابات المسجلة: منح أو خصم التوكنز، تصفير التسبيح، أو حذف أي حساب عضو.</p>
+          </div>
+          <span id="ownerAccountsCount" class="soft-box px-3.5 py-1.5 text-xs font-extrabold">0 حساب</span>
+        </div>
+        <div id="ownerUsersList" class="space-y-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "rafiq_muslim_complete_v2";
+      const OWNER_EXACT_USERNAME = "عبدالرحمن";
+      const DEFAULT_AVATAR = "https://placehold.co/112x112/0f766e/ffffff?text=ر";
+
+      const CITIES_CONFIG = {
+        "خميس مشيط": { lat: 18.3064, lng: 42.7292, method: 4, fallback: { Fajr: "05:06", Dhuhr: "12:00", Asr: "15:09", Maghrib: "17:32", Isha: "19:02" } },
+        "أبها": { lat: 18.2164, lng: 42.5053, method: 4, fallback: { Fajr: "05:07", Dhuhr: "12:01", Asr: "15:10", Maghrib: "17:33", Isha: "19:03" } },
+        "الرياض": { lat: 24.7136, lng: 46.6753, method: 4, fallback: { Fajr: "05:01", Dhuhr: "11:44", Asr: "14:43", Maghrib: "17:02", Isha: "18:32" } },
+        "جدة": { lat: 21.4858, lng: 39.1925, method: 4, fallback: { Fajr: "05:26", Dhuhr: "12:14", Asr: "15:19", Maghrib: "17:40", Isha: "19:10" } },
+        "مكة المكرمة": { lat: 21.3891, lng: 39.8579, method: 4, fallback: { Fajr: "05:24", Dhuhr: "12:11", Asr: "15:16", Maghrib: "17:37", Isha: "19:07" } },
+        "المدينة المنورة": { lat: 24.5247, lng: 39.5692, method: 4, fallback: { Fajr: "05:29", Dhuhr: "12:13", Asr: "15:12", Maghrib: "17:31", Isha: "19:01" } },
+        "الدمام": { lat: 26.4207, lng: 50.0888, method: 4, fallback: { Fajr: "04:50", Dhuhr: "11:31", Asr: "14:27", Maghrib: "16:45", Isha: "18:15" } },
+        "القاهرة": { lat: 30.0444, lng: 31.2357, method: 5, fallback: { Fajr: "04:59", Dhuhr: "11:46", Asr: "14:35", Maghrib: "16:54", Isha: "18:16" } },
+        "الإسكندرية": { lat: 31.2001, lng: 29.9187, method: 5, fallback: { Fajr: "05:06", Dhuhr: "11:51", Asr: "14:38", Maghrib: "16:57", Isha: "18:20" } },
+        "دبي": { lat: 25.2048, lng: 55.2708, method: 8, fallback: { Fajr: "05:24", Dhuhr: "12:11", Asr: "15:11", Maghrib: "17:31", Isha: "18:56" } },
+        "عمّان": { lat: 31.9454, lng: 35.9284, method: 23, fallback: { Fajr: "04:55", Dhuhr: "11:36", Asr: "14:24", Maghrib: "16:40", Isha: "18:02" } },
+        "الدوحة": { lat: 25.2854, lng: 51.5310, method: 10, fallback: { Fajr: "04:46", Dhuhr: "11:36", Asr: "14:33", Maghrib: "16:49", Isha: "18:19" } }
+      };
+
+      const liveCityTimingsCache = {};
+      let activeCityFetchKey = "";
+
+      const PRAYER_AR_NAMES = {
+        Fajr: "الفجر",
+        Dhuhr: "الظهر",
+        Asr: "العصر",
+        Maghrib: "المغرب",
+        Isha: "العشاء"
+      };
+
+      const STORE_ITEMS = [
+        { id: "theme_ramadan_night", group: "theme", category: "theme", swatch: "linear-gradient(135deg,#080d1f,#f59e0b)", title: "ليالي رمضان (كحلي وذهبي)", desc: "أجواء ليلية رمضانية دافئة بلمسات ذهبية", price: 0, value: "ramadan-night" },
+        { id: "theme_ramadan_emerald", group: "theme", category: "theme", swatch: "linear-gradient(135deg,#061815,#eab308)", title: "زمرد التراويح", desc: "أخضر روحاني عميق مع إضاءة ذهبية", price: 25, value: "ramadan-emerald" },
+        { id: "theme_ramadan_dawn", group: "theme", category: "theme", swatch: "linear-gradient(135deg,#180b24,#fb923c)", title: "سحور الفجر الأرجواني", desc: "ألوان السحور الهادئة مع وهج الفجر", price: 35, value: "ramadan-dawn" },
+        { id: "theme_gold", group: "theme", category: "theme", swatch: "linear-gradient(135deg,#140e05,#fde047)", title: "فوانيس الذهب الملكي", desc: "فخامة ذهبية دافئة لكامل التطبيق", price: 45, value: "royal-gold" },
+        { id: "anim_lantern", group: "anim", category: "decor_lantern", swatch: "linear-gradient(135deg,#78350f,#fbbf24)", title: "🏮 فوانيس رمضان المتوهجة", desc: "فانوسان مضيئان يتأرجحان بلطف أعلى الشاشة", price: 25, value: "lantern" },
+        { id: "anim_crescent", group: "anim", category: "decor_crescent", swatch: "linear-gradient(135deg,#1e1b4b,#fde047)", title: "🌙 هلال رمضان المتلألئ", desc: "هلال ذهبي مشع يزين زاوية التطبيق", price: 25, value: "crescent" },
+        { id: "anim_stars", group: "anim", category: "decor_stars", swatch: "linear-gradient(135deg,#0f172a,#fef08a)", title: "✨ نجوم السحر المتلألئة", desc: "نجوم رمضانية تلمع بلطف في الخلفية", price: 30, value: "stars" },
+        { id: "anim_glow", group: "anim", category: "decor_glow", swatch: "linear-gradient(135deg,#451a03,#f59e0b)", title: "🌟 توهج ذهبي للبطاقات", desc: "نبض ذهبي هادئ حول بطاقات التطبيق", price: 35, value: "gold-glow" },
+        { id: "anim_meteor", group: "anim", category: "decor_meteor", swatch: "linear-gradient(135deg,#0c4a6e,#fde047)", title: "🌠 شهاب النور العابر", desc: "خط ضوئي ذهبي يعبر سماء التطبيق بهدوء", price: 35, value: "meteor" },
+        { id: "anim_aura", group: "anim", category: "decor_aura", swatch: "linear-gradient(135deg,#311042,#fbbf24)", title: "🕌 هالة القبة النورانية", desc: "إشعاع ذهبي ناعم ينبض في أعلى الشاشة", price: 40, value: "aura" },
+        { id: "anim_orbs", group: "anim", category: "decor_orbs", swatch: "linear-gradient(135deg,#1f2937,#fef08a)", title: "🕯️ لآلئ النور الصاعدة", desc: "نقاط ضوئية دافئة تطفو بلطف في الخلفية", price: 30, value: "orbs" },
+        { id: "anim_shimmer", group: "anim", category: "decor_shimmer", swatch: "linear-gradient(135deg,#27272a,#facc15)", title: "💫 وميض الإطارات الذهبية", desc: "تدرج متلألئ على حدود البطاقات", price: 30, value: "border-shimmer" },
+        { id: "shape_glass", group: "shape", category: "shape", swatch: "linear-gradient(135deg,#1e293b,#94a3b8)", title: "بطاقات زجاجية شفافة", desc: "مظهر زجاجي أنيق مع حدود ذهبية", price: 20, value: "glass" },
+        { id: "shape_sharp", group: "shape", category: "shape", swatch: "linear-gradient(135deg,#172554,#fbbf24)", title: "بطاقات هندسية إسلامية", desc: "زوايا هندسية حادة ومنظمة", price: 20, value: "sharp" },
+        { id: "avatar_lantern", group: "avatar", category: "avatar", swatch: "linear-gradient(135deg,#78350f,#fde047)", title: "أيقونة الفانوس الذهبي", desc: "صورة رمزية رمضانية لحسابك", price: 15, value: "https://placehold.co/112x112/78350f/fde047?text=🏮" },
+        { id: "avatar_mosque", group: "avatar", category: "avatar", swatch: "linear-gradient(135deg,#065f46,#fef08a)", title: "أيقونة المسجد النوراني", desc: "صورة رمزية إسلامية لحسابك", price: 20, value: "https://placehold.co/112x112/065f46/fef08a?text=🕌" },
+        { id: "avatar_moon", group: "avatar", category: "avatar", swatch: "linear-gradient(135deg,#1e1b4b,#fde047)", title: "أيقونة هلال رمضان", desc: "صورة رمزية بهلال ذهبي", price: 20, value: "https://placehold.co/112x112/1e1b4b/fde047?text=🌙" }
+      ];
+
+      function createDefaultState() {
+        return {
+          currentUser: null,
+          authMode: "login",
+          activeTab: "prayers",
+          storeFilter: "all",
+          city: "خميس مشيط",
+          sheikhVoice: "alafasy",
+          quranSurahNumber: 1,
+          quranFontSize: 22,
+          hijriOffset: 0,
+          autoAdhan: false,
+          adhanVolume: 0.85,
+          lastTriggeredPrayerKey: "",
+          users: []
+        };
+      }
+
+      const SHEIKH_ADHAN_SOURCES = {
+        alafasy: {
+          label: "الشيخ مشاري راشد العفاسي",
+          urls: [
+            "https://ia800305.us.archive.org/17/items/AzanMisharyRashidAlafasy/Azan%20Mishary%20Rashid%20Alafasy.mp3",
+            "https://ia600305.us.archive.org/17/items/AzanMisharyRashidAlafasy/Azan%20Mishary%20Rashid%20Alafasy.mp3",
+            "https://download.quranicaudio.com/adhan/alafasy.mp3",
+            "https://www.islamcan.com/audio/adhan/azan1.mp3",
+            "https://www.mp3adhan.com/adhan/mishary-rashid-alafasy.mp3"
+          ]
+        },
+        makkah: {
+          label: "أذان الحرم المكي الشريف",
+          urls: [
+            "https://www.islamcan.com/audio/adhan/azan2.mp3",
+            "https://download.quranicaudio.com/adhan/makkah.mp3",
+            "https://ia801407.us.archive.org/27/items/AdhanMakkah/Adhan%20Makkah.mp3",
+            "https://www.mp3adhan.com/adhan/makkah.mp3"
+          ]
+        },
+        qatami: {
+          label: "الشيخ ناصر القطامي",
+          urls: [
+            "https://www.islamcan.com/audio/adhan/azan3.mp3",
+            "https://download.quranicaudio.com/adhan/qatami.mp3",
+            "https://ia800604.us.archive.org/11/items/AdhanNasserAlQatami/Adhan%20Nasser%20Al%20Qatami.mp3",
+            "https://www.mp3adhan.com/adhan/nasser-al-qatami.mp3"
+          ]
+        },
+        abdulbasit: {
+          label: "الشيخ عبدالباسط عبدالصمد",
+          urls: [
+            "https://www.islamcan.com/audio/adhan/azan4.mp3",
+            "https://download.quranicaudio.com/adhan/abdulbasit.mp3",
+            "https://ia800309.us.archive.org/18/items/AdhanAbdulBasit/Adhan%20Abdul%20Basit.mp3",
+            "https://www.mp3adhan.com/adhan/abdul-basit.mp3"
+          ]
+        }
+      };
+
+      const ADHAN_LINES = [
+        "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ ، اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ",
+        "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ",
+        "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ ، أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
+        "حَيَّ عَلَى الصَّلَاةِ ، حَيَّ عَلَى الصَّلَاةِ",
+        "حَيَّ عَلَى الْفَلَاحِ ، حَيَّ عَلَى الْفَلَاحِ",
+        "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ ، لَا إِلَهَ إِلَّا اللَّهُ"
+      ];
+      let adhanLyricsTimer = null;
+
+      let state = createDefaultState();
+
+      // قاعدة بيانات التطبيق (Firestore مع مزامنة آمنة واحتياط محلي)
+      let dbInstance = null;
+      let authInstance = null;
+      let dbCurrentUid = null;
+      let dbUnsubscribe = null;
+      const appId = typeof __app_id !== "undefined" ? __app_id : "rafiq-muslim-db";
+
+      function getPublicUsersCollection() {
+        if (!dbInstance || !dbCurrentUid) return null;
+        return window.__fs.collection(dbInstance, "artifacts", appId, "public", "data", "rafiq_users");
+      }
+
+      async function initDatabase() {
+        try {
+          if (typeof __firebase_config === "undefined" || !__firebase_config) return;
+          const firebaseConfig = JSON.parse(__firebase_config);
+          if (!firebaseConfig || !firebaseConfig.projectId) return;
+
+          const [{ initializeApp }, authMod, fsMod] = await Promise.all([
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+          ]);
+
+          window.__fs = fsMod;
+          const app = initializeApp(firebaseConfig);
+          authInstance = authMod.getAuth(app);
+          dbInstance = fsMod.getFirestore(app);
+
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await authMod.signInWithCustomToken(authInstance, __initial_auth_token);
+          } else {
+            await authMod.signInAnonymously(authInstance);
+          }
+
+          dbCurrentUid = authInstance.currentUser?.uid || null;
+          if (!dbCurrentUid) return;
+
+          subscribeDatabaseUsers();
+        } catch (_err) {
+          // في حال عدم توفر بيئة قاعدة البيانات السحابية يستمر التطبيق بالعمل المحلي بسلاسة
+        }
+      }
+
+      function subscribeDatabaseUsers() {
+        const colRef = getPublicUsersCollection();
+        if (!colRef || !window.__fs) return;
+        if (typeof dbUnsubscribe === "function") dbUnsubscribe();
+
+        dbUnsubscribe = window.__fs.onSnapshot(
+          colRef,
+          (snapshot) => {
+            const remoteUsers = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && data.username) {
+                remoteUsers.push(data);
+              }
+            });
+            if (remoteUsers.length > 0) {
+              state.users = remoteUsers;
+              if (state.currentUser && !state.users.some((u) => u.username === state.currentUser)) {
+                state.currentUser = null;
+              }
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              } catch (_e) {}
+              refreshUI();
+            }
+          },
+          (_err) => {
+            // تجاهل أخطاء الاتصال بهدوء والحفاظ على البيانات الحالية
+          }
+        );
+      }
+
+      function syncUserToDatabase(userObj) {
+        if (!userObj || !userObj.username) return;
+        const colRef = getPublicUsersCollection();
+        if (!colRef || !window.__fs) return;
+        const docId = encodeURIComponent(userObj.username);
+        const docRef = window.__fs.doc(colRef, docId);
+        window.__fs.setDoc(docRef, JSON.parse(JSON.stringify(userObj)), { merge: true }).catch(() => {});
+      }
+
+      function deleteUserFromDatabase(username) {
+        if (!username) return;
+        const colRef = getPublicUsersCollection();
+        if (!colRef || !window.__fs) return;
+        const docId = encodeURIComponent(username);
+        const docRef = window.__fs.doc(colRef, docId);
+        window.__fs.deleteDoc(docRef).catch(() => {});
+      }
+
+      function normalizeUsername(name) {
+        return String(name || "")
+          .trim()
+          .replace(/\s+/g, " ")
+          .replace(/[أإآ]/g, "ا")
+          .replace(/ى/g, "ي")
+          .replace(/ة/g, "ه")
+          .toLowerCase();
+      }
+
+      function isExactOwnerUsername(name) {
+        return String(name || "").trim() === OWNER_EXACT_USERNAME;
+      }
+
+      function isOwnerUser(user) {
+        return Boolean(user && (user.role === "owner" || isExactOwnerUsername(user.username)));
+      }
+
+      function simpleHash(input) {
+        const text = String(input || "");
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text.charCodeAt(i);
+          h1 ^= ch;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= ch + i;
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById("toastContainer");
+        if (!box) return;
+        box.innerHTML = `<div class="toast-box">${escapeHtml(msg)}</div>`;
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          box.innerHTML = "";
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function saveState(changedUser = null, deletedUsername = null) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast("تعذر حفظ البيانات محلياً في المتصفح");
+        }
+        if (changedUser) {
+          syncUserToDatabase(changedUser);
+        }
+        if (deletedUsername) {
+          deleteUserFromDatabase(deletedUsername);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          state = {
+            ...createDefaultState(),
+            ...parsed,
+            users: Array.isArray(parsed.users) ? parsed.users : []
+          };
+          if (state.currentUser) {
+            const exists = state.users.some((u) => u.username === state.currentUser);
+            if (!exists) state.currentUser = null;
+          }
+        } catch (err) {
+          state = createDefaultState();
+        }
+      }
+
+      function getCurrentUserObj() {
+        if (!state.currentUser) return null;
+        return state.users.find((u) => u.username === state.currentUser) || null;
+      }
+
+      function ensureUserDefaults(u) {
+        if (!Array.isArray(u.ownedItems)) u.ownedItems = ["theme_ramadan_night"];
+        if (!u.activeTheme || u.activeTheme === "emerald" || u.activeTheme === "cyber-violet") {
+          u.activeTheme = "ramadan-night";
+        }
+        if (!u.activeShape) u.activeShape = "rounded";
+        if (!Array.isArray(u.activeDecor)) u.activeDecor = [];
+        if (!u.avatar) u.avatar = DEFAULT_AVATAR;
+        if (!u.customBanner) u.customBanner = "";
+        if (!Array.isArray(u.friends)) u.friends = [];
+        if (!Array.isArray(u.claimedPrayers)) u.claimedPrayers = [];
+        if (!Array.isArray(u.completedSurahs)) u.completedSurahs = [];
+        if (typeof u.tokens !== "number") u.tokens = 0;
+        if (typeof u.tasbeehCount !== "number") u.tasbeehCount = 0;
+        if (!u.dhikrPhrase) u.dhikrPhrase = "سبحان الله وبحمده";
+      }
+
+      function applyCustomization() {
+        const user = getCurrentUserObj();
+        const body = document.body;
+        const headerCard = document.getElementById("mainHeaderCard");
+        const profileBanner = document.getElementById("profileBannerPreview");
+
+        if (!user) {
+          body.setAttribute("data-theme", "ramadan-night");
+          body.setAttribute("data-card-shape", "rounded");
+          body.classList.remove("show-lantern", "show-crescent", "show-stars", "show-gold-glow", "show-meteor", "show-aura", "show-orbs", "show-border-shimmer");
+          if (headerCard) headerCard.style.backgroundImage = "";
+          if (profileBanner) profileBanner.style.backgroundImage = "";
+          return;
+        }
+        ensureUserDefaults(user);
+        body.setAttribute("data-theme", user.activeTheme || "ramadan-night");
+        body.setAttribute("data-card-shape", user.activeShape || "rounded");
+        body.classList.toggle("show-lantern", user.activeDecor.includes("lantern"));
+        body.classList.toggle("show-crescent", user.activeDecor.includes("crescent"));
+        body.classList.toggle("show-stars", user.activeDecor.includes("stars"));
+        body.classList.toggle("show-gold-glow", user.activeDecor.includes("gold-glow"));
+        body.classList.toggle("show-meteor", user.activeDecor.includes("meteor"));
+        body.classList.toggle("show-aura", user.activeDecor.includes("aura"));
+        body.classList.toggle("show-orbs", user.activeDecor.includes("orbs"));
+        body.classList.toggle("show-border-shimmer", user.activeDecor.includes("border-shimmer"));
+
+        const bannerStyle = user.customBanner
+          ? `linear-gradient(rgba(8, 13, 31, 0.72), rgba(8, 13, 31, 0.84)), url("${user.customBanner.replace(/"/g, "")}")`
+          : "";
+        if (headerCard) headerCard.style.backgroundImage = bannerStyle;
+        if (profileBanner) profileBanner.style.backgroundImage = bannerStyle;
+      }
+
+      function formatTime12Hour(hhmm) {
+        if (!hhmm || !hhmm.includes(":")) return hhmm || "--:--";
+        const [rawH, rawM] = hhmm.split(":").map(Number);
+        if (Number.isNaN(rawH) || Number.isNaN(rawM)) return hhmm;
+        const period = rawH >= 12 ? "م" : "ص";
+        const h12 = rawH % 12 === 0 ? 12 : rawH % 12;
+        return `${String(h12).padStart(2, "0")}:${String(rawM).padStart(2, "0")} ${period}`;
+      }
+
+      function formatNow12Hour(now) {
+        const h24 = now.getHours();
+        const period = h24 >= 12 ? "م" : "ص";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        const mins = String(now.getMinutes()).padStart(2, "0");
+        const secs = String(now.getSeconds()).padStart(2, "0");
+        return `${String(h12).padStart(2, "0")}:${mins}:${secs} ${period}`;
+      }
+
+      function formatDates() {
+        const now = new Date();
+        const hijriDateObj = new Date(now.getTime() + (state.hijriOffset || 0) * 86400000);
+
+        const hijriStr = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        }).format(hijriDateObj);
+
+        const gregStr = new Intl.DateTimeFormat("ar-SA", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        }).format(now);
+
+        const headerDates = document.getElementById("headerDates");
+        const authDates = document.getElementById("authScreenDates");
+        const hFull = document.getElementById("hijriFullDate");
+        const gFull = document.getElementById("gregorianFullDate");
+        const offsetVal = document.getElementById("hijriOffsetVal");
+
+        if (headerDates) headerDates.textContent = `${hijriStr} هـ — ${gregStr}`;
+        if (authDates) authDates.textContent = `${hijriStr} هـ — ${gregStr}`;
+        if (hFull) hFull.textContent = `${hijriStr} هـ`;
+        if (gFull) gFull.textContent = gregStr;
+        if (offsetVal) {
+          const off = state.hijriOffset || 0;
+          offsetVal.textContent = off > 0 ? `+${off}` : String(off);
+        }
+      }
+
+      function ensureCityLiveTimings(city) {
+        const cfg = CITIES_CONFIG[city];
+        if (!cfg) return;
+        const now = new Date();
+        const dateStr = `${String(now.getDate()).padStart(2, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+        const cacheKey = `${city}_${dateStr}`;
+        if (liveCityTimingsCache[cacheKey] || activeCityFetchKey === cacheKey) return;
+
+        activeCityFetchKey = cacheKey;
+        const url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
+        fetch(url)
+          .then((res) => res.json())
+          .then((data) => {
+            const t = data && data.data && data.data.timings;
+            if (t && t.Fajr && t.Dhuhr && t.Asr && t.Maghrib && t.Isha) {
+              liveCityTimingsCache[cacheKey] = {
+                Fajr: t.Fajr.slice(0, 5),
+                Dhuhr: t.Dhuhr.slice(0, 5),
+                Asr: t.Asr.slice(0, 5),
+                Maghrib: t.Maghrib.slice(0, 5),
+                Isha: t.Isha.slice(0, 5),
+                source: "مواقيت فلكية دقيقة"
+              };
+            }
+          })
+          .catch(() => {
+            // يعتمد تلقائياً على مواقيت المدينة الموثوقة في حال عدم وجود اتصال
+          })
+          .finally(() => {
+            if (activeCityFetchKey === cacheKey) activeCityFetchKey = "";
+          });
+      }
+
+      function getTodayDateKey(now) {
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      }
+
+      function getPrayerWindowStates(times, nowSec) {
+        const keys = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+        const startSecs = {};
+        keys.forEach((k) => {
+          const [hh, mm] = times[k].split(":").map(Number);
+          startSecs[k] = hh * 3600 + mm * 60;
+        });
+
+        const endSecs = {
+          Fajr: startSecs.Dhuhr,
+          Dhuhr: startSecs.Asr,
+          Asr: startSecs.Maghrib,
+          Maghrib: startSecs.Isha,
+          Isha: 86400
+        };
+
+        const states = {};
+        keys.forEach((k) => {
+          if (nowSec < startSecs[k]) {
+            states[k] = "upcoming";
+          } else if (nowSec >= startSecs[k] && nowSec < endSecs[k]) {
+            states[k] = "active";
+          } else {
+            states[k] = "passed";
+          }
+        });
+        return states;
+      }
+
+      function updatePrayers() {
+        const city = CITIES_CONFIG[state.city] ? state.city : "خميس مشيط";
+        state.city = city;
+        ensureCityLiveTimings(city);
+
+        const now = new Date();
+        const dateStr = `${String(now.getDate()).padStart(2, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+        const cacheKey = `${city}_${dateStr}`;
+        const liveEntry = liveCityTimingsCache[cacheKey];
+        const times = liveEntry || CITIES_CONFIG[city].fallback;
+
+        const citySel = document.getElementById("citySelect");
+        const cityLbl = document.getElementById("prayerCityLabel");
+        const liveClockEl = document.getElementById("liveClock12");
+        if (citySel && citySel.value !== city) citySel.value = city;
+        if (cityLbl) {
+          cityLbl.textContent = `المدينة الحالية: ${city} (${liveEntry ? liveEntry.source : "توقيت المدينة المعتمد"})`;
+        }
+        if (liveClockEl) {
+          liveClockEl.textContent = formatNow12Hour(now);
+        }
+
+        const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        const keys = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+        const windowStates = getPrayerWindowStates(times, nowSec);
+        const user = getCurrentUserObj();
+        if (user) ensureUserDefaults(user);
+        const todayKey = getTodayDateKey(now);
+
+        let nextKey = "Fajr";
+        let diffSec = 0;
+        let foundNext = false;
+
+        const grid = document.getElementById("prayerTimesGrid");
+        if (grid) {
+          grid.innerHTML = keys.map((k) => {
+            const [hh, mm] = times[k].split(":").map(Number);
+            const targetSec = hh * 3600 + mm * 60;
+            if (!foundNext && targetSec > nowSec) {
+              nextKey = k;
+              diffSec = targetSec - nowSec;
+              foundNext = true;
+            }
+
+            const pState = windowStates[k];
+            const claimId = `${todayKey}_${city}_${k}`;
+            const alreadyClaimed = Boolean(user && user.claimedPrayers.includes(claimId));
+
+            let actionHtml = "";
+            if (alreadyClaimed) {
+              actionHtml = `<span class="block text-center text-[11px] font-bold py-1.5 px-2 rounded-lg" style="background: rgba(16,185,129,0.18); color: #34d399;">✓ صليت (+25 كوين)</span>`;
+            } else if (pState === "active") {
+              actionHtml = `<button type="button" data-claim-prayer="${k}" class="claim-prayer-btn w-full py-1.5 px-2 rounded-lg text-xs font-extrabold text-white shadow" style="background: var(--accent-strong);">🕌 صليت الآن (+25 🪙)</button>`;
+            } else if (pState === "upcoming") {
+              actionHtml = `<span class="block text-center text-[11px] font-bold py-1.5 px-2 rounded-lg opacity-70" style="color: var(--text-muted);">⏳ لم يدخل وقتها بعد</span>`;
+            } else {
+              actionHtml = `<span class="block text-center text-[11px] font-bold py-1.5 px-2 rounded-lg opacity-65" style="color: #f87171;">⌛ انتهى وقت الصلاة</span>`;
+            }
+
+            return `
+              <div class="soft-box p-3.5 space-y-2.5 ${pState === "active" ? "ring-1 ring-amber-400" : ""}">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm">${PRAYER_AR_NAMES[k]}</span>
+                  <span class="font-extrabold text-sm" style="color: var(--gold);">${formatTime12Hour(times[k])}</span>
+                </div>
+                ${actionHtml}
+              </div>
+            `;
+          }).join("");
+
+          grid.querySelectorAll(".claim-prayer-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const pKey = btn.getAttribute("data-claim-prayer");
+              if (!pKey) return;
+              claimPrayerReward(pKey);
+            });
+          });
+        }
+
+        if (!foundNext) {
+          const [fH, fM] = times.Fajr.split(":").map(Number);
+          const tomorrowFajrSec = fH * 3600 + fM * 60 + 86400;
+          nextKey = "Fajr";
+          diffSec = tomorrowFajrSec - nowSec;
+        }
+
+        const hrs = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+        const mins = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+        const secs = String(diffSec % 60).padStart(2, "0");
+
+        const nextNameEl = document.getElementById("nextPrayerName");
+        const nextCdEl = document.getElementById("nextPrayerCountdown");
+        if (nextNameEl) nextNameEl.textContent = `${PRAYER_AR_NAMES[nextKey]} (${formatTime12Hour(times[nextKey])})`;
+        if (nextCdEl) nextCdEl.textContent = `${hrs}:${mins}:${secs}`;
+
+        // تشغيل الأذان التلقائي عند دخول الوقت المحدد فقط
+        const currentHHMM = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        for (const k of keys) {
+          if (times[k] === currentHHMM && now.getSeconds() < 3) {
+            const triggerKey = `${now.toDateString()}_${city}_${k}`;
+            if (state.autoAdhan && state.lastTriggeredPrayerKey !== triggerKey) {
+              state.lastTriggeredPrayerKey = triggerKey;
+              saveState();
+              playAdhanAudio(`دخول وقت صلاة ${PRAYER_AR_NAMES[k]} في ${city}`);
+            }
+          }
+        }
+      }
+
+      function claimPrayerReward(prayerKey) {
+        const user = getCurrentUserObj();
+        if (!user) {
+          showToast("سجّل دخولك أولاً لاستلام كوينز الصلاة");
+          return;
+        }
+        ensureUserDefaults(user);
+
+        const city = CITIES_CONFIG[state.city] ? state.city : "خميس مشيط";
+        const now = new Date();
+        const dateStr = `${String(now.getDate()).padStart(2, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+        const cacheKey = `${city}_${dateStr}`;
+        const times = liveCityTimingsCache[cacheKey] || CITIES_CONFIG[city].fallback;
+        const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        const windowStates = getPrayerWindowStates(times, nowSec);
+        const currentState = windowStates[prayerKey];
+
+        if (currentState === "upcoming") {
+          showToast(`لا يمكن استلام الكوينز قبل دخول وقت صلاة ${PRAYER_AR_NAMES[prayerKey]}`);
+          return;
+        }
+        if (currentState === "passed") {
+          showToast(`انتهى وقت صلاة ${PRAYER_AR_NAMES[prayerKey]} ولا يمكن أخذ الكوينز بعد فوات وقتها`);
+          return;
+        }
+
+        const todayKey = getTodayDateKey(now);
+        const claimId = `${todayKey}_${city}_${prayerKey}`;
+        if (user.claimedPrayers.includes(claimId)) {
+          showToast(`لقد استلمت مكافأة صلاة ${PRAYER_AR_NAMES[prayerKey]} اليوم بالفعل`);
+          return;
+        }
+
+        user.claimedPrayers.push(claimId);
+        user.tokens = (user.tokens || 0) + 25;
+        saveState(user);
+        refreshUI();
+        showToast(`تقبّل الله طاعتك! حصلت على +25 كوين لصلاة ${PRAYER_AR_NAMES[prayerKey]}`);
+      }
+
+      function setAdhanStatus(text) {
+        const el = document.getElementById("adhanStatus");
+        if (el) el.textContent = `الحالة: ${text}`;
+      }
+
+      function startAdhanLyricsDisplay() {
+        const box = document.getElementById("adhanLyricsBox");
+        if (!box) return;
+        clearInterval(adhanLyricsTimer);
+        let idx = 0;
+        box.textContent = ADHAN_LINES[0];
+        box.classList.remove("hidden");
+        adhanLyricsTimer = setInterval(() => {
+          idx = (idx + 1) % ADHAN_LINES.length;
+          box.textContent = ADHAN_LINES[idx];
+        }, 7500);
+      }
+
+      function stopAdhanLyricsDisplay() {
+        clearInterval(adhanLyricsTimer);
+        adhanLyricsTimer = null;
+        const box = document.getElementById("adhanLyricsBox");
+        if (box) box.classList.add("hidden");
+      }
+
+      function stopAdhanAudio() {
+        const audio = document.getElementById("adhanAudio");
+        if (audio) {
+          audio.onerror = null;
+          audio.pause();
+          audio.currentTime = 0;
+        }
+        stopAdhanLyricsDisplay();
+        setAdhanStatus("تم إيقاف الأذان");
+      }
+
+      function playAdhanAudio(reasonLabel) {
+        const audio = document.getElementById("adhanAudio");
+        const key = SHEIKH_ADHAN_SOURCES[state.sheikhVoice] ? state.sheikhVoice : "alafasy";
+        const sheikh = SHEIKH_ADHAN_SOURCES[key];
+        const vol = Math.max(0, Math.min(1, Number(state.adhanVolume ?? 0.85)));
+
+        if (!audio) return;
+        audio.onerror = null;
+        audio.onplaying = null;
+        audio.pause();
+        audio.currentTime = 0;
+        audio.volume = vol;
+
+        let urlIndex = 0;
+        let settled = false;
+        let retryTimer = null;
+
+        const clearRetryTimer = () => {
+          if (retryTimer) {
+            clearTimeout(retryTimer);
+            retryTimer = null;
+          }
+        };
+
+        const finishFail = (customMsg) => {
+          if (settled) return;
+          settled = true;
+          clearRetryTimer();
+          audio.onerror = null;
+          audio.onplaying = null;
+          stopAdhanLyricsDisplay();
+          setAdhanStatus(customMsg || `تعذر تشغيل صوت ${sheikh.label} — تحقق من الاتصال أو جرّب شيخاً آخر`);
+          showToast("تعذر تشغيل صوت الشيخ؛ تحقق من الاتصال أو جرّب شيخاً آخر");
+        };
+
+        const tryPlaySource = () => {
+          if (settled) return;
+          clearRetryTimer();
+          if (urlIndex >= sheikh.urls.length) {
+            finishFail();
+            return;
+          }
+          const currentUrl = sheikh.urls[urlIndex];
+          urlIndex += 1;
+
+          setAdhanStatus(`جاري الاتصال بصوت ${sheikh.label} (محاولة ${urlIndex} من ${sheikh.urls.length})...`);
+
+          audio.onerror = () => {
+            if (!settled) tryPlaySource();
+          };
+
+          audio.onplaying = () => {
+            if (settled) return;
+            settled = true;
+            clearRetryTimer();
+            startAdhanLyricsDisplay();
+            setAdhanStatus(`يُرفع الآن الأذان بصوت ${sheikh.label} — ${reasonLabel}`);
+          };
+
+          retryTimer = setTimeout(() => {
+            if (!settled && audio.paused) {
+              tryPlaySource();
+            }
+          }, 6000);
+
+          audio.src = currentUrl;
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch((err) => {
+              if (settled) return;
+              if (err && err.name === "NotAllowedError") {
+                finishFail("اضغط على زر «تشغيل الأذان» للسماح للمتصفح بتشغيل الصوت");
+                return;
+              }
+              tryPlaySource();
+            });
+          }
+        };
+
+        tryPlaySource();
+      }
+
+      function renderTasbeeh() {
+        const user = getCurrentUserObj();
+        const count = user ? user.tasbeehCount : 0;
+        const phrase = user ? user.dhikrPhrase : "سبحان الله وبحمده";
+        const tokens = user ? user.tokens : 0;
+        const friendsCount = user && Array.isArray(user.friends) ? user.friends.length : 0;
+
+        const valEl = document.getElementById("tasbeehCounterValue");
+        const phraseEl = document.getElementById("dhikrDisplay");
+        const selEl = document.getElementById("dhikrPhraseSelect");
+        if (valEl) valEl.textContent = String(count);
+        if (phraseEl) phraseEl.textContent = phrase;
+        if (selEl && selEl.value !== phrase) selEl.value = phrase;
+
+        const sUser = document.getElementById("statUsername");
+        const sTas = document.getElementById("statTasbeeh");
+        const sTok = document.getElementById("statTokens");
+        const sFr = document.getElementById("statFriends");
+        if (sUser) sUser.textContent = user ? user.username : "غير مسجل";
+        if (sTas) sTas.textContent = String(count);
+        if (sTok) sTok.textContent = `${tokens} 🪙`;
+        if (sFr) sFr.textContent = String(friendsCount);
+      }
+
+      function renderStore() {
+        const user = getCurrentUserObj();
+        const grid = document.getElementById("storeItemsGrid");
+        const bal = document.getElementById("storeBalance");
+        if (!grid) return;
+
+        const tokens = user ? user.tokens : 0;
+        if (bal) bal.textContent = `${tokens} 🪙`;
+
+        document.querySelectorAll(".store-cat-btn").forEach((btn) => {
+          const cat = btn.getAttribute("data-store-cat");
+          const active = cat === (state.storeFilter || "all");
+          btn.style.background = active ? "var(--accent-strong)" : "";
+          btn.style.color = active ? "#ffffff" : "";
+          if (!active) btn.classList.add("soft-box");
+        });
+
+        const filteredItems = STORE_ITEMS.filter(
+          (item) => (state.storeFilter || "all") === "all" || item.group === state.storeFilter
+        );
+
+        grid.innerHTML = filteredItems.map((item) => {
+          const owned = user ? user.ownedItems.includes(item.id) : item.price === 0;
+          let isActive = false;
+          if (user) {
+            if (item.category === "theme") isActive = user.activeTheme === item.value;
+            else if (item.category === "shape") isActive = user.activeShape === item.value;
+            else if (item.category.startsWith("decor_")) isActive = user.activeDecor.includes(item.value);
+            else if (item.category === "avatar") isActive = user.avatar === item.value;
+          }
+
+          let btnLabel = owned ? (isActive ? "مفعّل ✓" : "تفعيل") : `شراء (${item.price} 🪙)`;
+          return `
+            <div class="soft-box p-4 flex flex-col justify-between gap-3 transition hover:scale-[1.01]">
+              <div class="space-y-2">
+                <div class="w-full h-12 rounded-xl border" style="background: ${item.swatch}; border-color: var(--border);"></div>
+                <div class="font-extrabold text-sm sm:text-base">${escapeHtml(item.title)}</div>
+                <p class="text-xs" style="color: var(--text-muted);">${escapeHtml(item.desc)}</p>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs font-bold" style="color: var(--gold);">${item.price === 0 ? "مجاني" : item.price + " 🪙"}</span>
+                <button data-store-id="${escapeHtml(item.id)}" class="store-action-btn px-3.5 py-1.5 rounded-xl text-xs font-bold ${isActive ? "soft-box" : "text-white"}"
+                  style="${isActive ? "" : "background: var(--accent-strong);"}">${btnLabel}</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".store-action-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const current = getCurrentUserObj();
+            if (!current) {
+              showToast("سجّل دخولك أولاً للشراء والتخصيص");
+              return;
+            }
+            ensureUserDefaults(current);
+            const id = btn.getAttribute("data-store-id");
+            const item = STORE_ITEMS.find((x) => x.id === id);
+            if (!item) return;
+
+            if (!current.ownedItems.includes(item.id)) {
+              if (current.tokens < item.price) {
+                showToast("رصيد التوكنز غير كافٍ، اجمع توكنز من السبحة أولاً");
+                return;
+              }
+              current.tokens -= item.price;
+              current.ownedItems.push(item.id);
+              showToast(`تم شراء «${item.title}»`);
+            }
+
+            if (item.category === "theme") {
+              current.activeTheme = item.value;
+            } else if (item.category === "shape") {
+              current.activeShape = item.value;
+            } else if (item.category.startsWith("decor_")) {
+              const decorKey = item.value;
+              if (current.activeDecor.includes(decorKey)) {
+                current.activeDecor = current.activeDecor.filter((d) => d !== decorKey);
+              } else {
+                current.activeDecor.push(decorKey);
+              }
+            } else if (item.category === "avatar") {
+              current.avatar = item.value;
+            }
+
+            saveState();
+            refreshUI();
+          });
+        });
+      }
+
+      function renderFriendsAndLeaderboard() {
+        const user = getCurrentUserObj();
+        const friendsBox = document.getElementById("friendsListBox");
+        const lbBox = document.getElementById("leaderboardBox");
+        if (!friendsBox || !lbBox) return;
+
+        if (!user) {
+          friendsBox.innerHTML = `<div class="soft-box p-3 text-xs" style="color: var(--text-muted);">سجّل دخولك لإضافة الأصدقاء والمنافسة.</div>`;
+          lbBox.innerHTML = `<div class="soft-box p-3 text-xs" style="color: var(--text-muted);">لا توجد بيانات منافسة قبل تسجيل الدخول.</div>`;
+          return;
+        }
+
+        ensureUserDefaults(user);
+        const friendUsernames = user.friends.filter((fn) => state.users.some((u) => u.username === fn));
+
+        if (friendUsernames.length === 0) {
+          friendsBox.innerHTML = `<div class="soft-box p-3 text-xs" style="color: var(--text-muted);">لم تضف أصدقاء بعد. اكتب اليوزر نيم الدقيق لصديقك بالأعلى.</div>`;
+        } else {
+          friendsBox.innerHTML = friendUsernames.map((fn) => {
+            const fObj = state.users.find((u) => u.username === fn);
+            return `
+              <div class="soft-box p-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <img src="${escapeHtml(fObj ? fObj.avatar || DEFAULT_AVATAR : DEFAULT_AVATAR)}"
+                    onerror="this.src='${DEFAULT_AVATAR}'"
+                    class="w-9 h-9 rounded-full object-cover" alt="" />
+                  <div>
+                    <div class="text-sm font-bold">${escapeHtml(fn)}</div>
+                    <div class="text-[11px]" style="color: var(--text-muted);">تسبيح: ${fObj ? fObj.tasbeehCount : 0} | توكنز: ${fObj ? fObj.tokens : 0}</div>
+                  </div>
+                </div>
+                <button data-remove-friend="${escapeHtml(fn)}" class="remove-friend-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-red-600/80 text-white">إزالة</button>
+              </div>
+            `;
+          }).join("");
+
+          friendsBox.querySelectorAll(".remove-friend-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const targetName = btn.getAttribute("data-remove-friend");
+              if (!targetName) return;
+              user.friends = user.friends.filter((x) => x !== targetName);
+              saveState(user);
+              refreshUI();
+              showToast(`تمت إزالة ${targetName} من الأصدقاء`);
+            });
+          });
+        }
+
+        const competitors = [user, ...friendUsernames.map((fn) => state.users.find((u) => u.username === fn)).filter(Boolean)];
+        competitors.sort((a, b) => (b.tasbeehCount + b.tokens * 2) - (a.tasbeehCount + a.tokens * 2));
+
+        lbBox.innerHTML = competitors.map((c, idx) => {
+          const isMe = c.username === user.username;
+          return `
+            <div class="soft-box p-3 flex items-center justify-between gap-2 ${isMe ? "ring-1 ring-amber-400" : ""}">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold" style="background: var(--accent-strong); color: #fff;">#${idx + 1}</span>
+                <img src="${escapeHtml(c.avatar || DEFAULT_AVATAR)}" onerror="this.src='${DEFAULT_AVATAR}'" class="w-9 h-9 rounded-full object-cover" alt="" />
+                <div>
+                  <div class="text-sm font-bold">${escapeHtml(c.username)} ${isMe ? "(أنت)" : ""} ${isOwnerUser(c) ? "👑" : ""}</div>
+                  <div class="text-[11px]" style="color: var(--text-muted);">التسبيحات: ${c.tasbeehCount || 0}</div>
+                </div>
+              </div>
+              <div class="text-sm font-extrabold" style="color: var(--gold);">${c.tokens || 0} 🪙</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderOwnerPanel() {
+        const user = getCurrentUserObj();
+        const ownerBtn = document.getElementById("ownerTabBtn");
+        const listEl = document.getElementById("ownerUsersList");
+        const countEl = document.getElementById("ownerAccountsCount");
+
+        const canAccess = isOwnerUser(user);
+        if (ownerBtn) ownerBtn.classList.toggle("hidden", !canAccess);
+
+        if (!canAccess) {
+          if (state.activeTab === "owner") state.activeTab = "prayers";
+          return;
+        }
+
+        if (countEl) countEl.textContent = `${state.users.length} حساب مسجل`;
+        if (!listEl) return;
+
+        listEl.innerHTML = state.users.map((u) => {
+          ensureUserDefaults(u);
+          const isOwn = isOwnerUser(u);
+          return `
+            <div class="soft-box p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <img src="${escapeHtml(u.avatar || DEFAULT_AVATAR)}" onerror="this.src='${DEFAULT_AVATAR}'" class="w-10 h-10 rounded-full object-cover" alt="" />
+                  <div>
+                    <div class="font-extrabold text-sm">${escapeHtml(u.username)} ${isOwn ? "👑" : ""}</div>
+                    <div class="text-xs" style="color: var(--text-muted);">التوكنز: ${u.tokens || 0} 🪙 | التسبيح: ${u.tasbeehCount || 0}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button type="button" data-owner-add-tokens="${escapeHtml(u.username)}" class="owner-add-tokens-btn px-3 py-1.5 rounded-xl text-xs font-bold text-white" style="background: var(--accent-strong);">+50 🪙</button>
+                  <button type="button" data-owner-sub-tokens="${escapeHtml(u.username)}" class="owner-sub-tokens-btn px-3 py-1.5 rounded-xl text-xs font-bold soft-box">-25 🪙</button>
+                  <button type="button" data-owner-reset-tasbeeh="${escapeHtml(u.username)}" class="owner-reset-tasbeeh-btn px-3 py-1.5 rounded-xl text-xs font-bold soft-box">تصفير السبحة</button>
+                  ${isOwn ? "" : `<button type="button" data-owner-delete-user="${escapeHtml(u.username)}" class="owner-delete-user-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-red-600 text-white">حذف الحساب</button>`}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll(".owner-add-tokens-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = state.users.find((x) => x.username === btn.getAttribute("data-owner-add-tokens"));
+            if (!target) return;
+            target.tokens = (target.tokens || 0) + 50;
+            saveState(target);
+            refreshUI();
+            showToast(`تم منح +50 توكن لحساب ${target.username}`);
+          });
+        });
+
+        listEl.querySelectorAll(".owner-sub-tokens-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = state.users.find((x) => x.username === btn.getAttribute("data-owner-sub-tokens"));
+            if (!target) return;
+            target.tokens = Math.max(0, (target.tokens || 0) - 25);
+            saveState(target);
+            refreshUI();
+            showToast(`تم خصم 25 توكن من حساب ${target.username}`);
+          });
+        });
+
+        listEl.querySelectorAll(".owner-reset-tasbeeh-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = state.users.find((x) => x.username === btn.getAttribute("data-owner-reset-tasbeeh"));
+            if (!target) return;
+            target.tasbeehCount = 0;
+            saveState(target);
+            refreshUI();
+            showToast(`تم تصفير تسبيح حساب ${target.username}`);
+          });
+        });
+
+        listEl.querySelectorAll(".owner-delete-user-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const uname = btn.getAttribute("data-owner-delete-user");
+            if (!uname || isExactOwnerUsername(uname)) return;
+            state.users = state.users.filter((x) => x.username !== uname);
+            state.users.forEach((x) => {
+              if (Array.isArray(x.friends)) {
+                x.friends = x.friends.filter((f) => f !== uname);
+              }
+            });
+            saveState(null, uname);
+            refreshUI();
+            showToast(`تم حذف الحساب «${uname}»`);
+          });
+        });
+      }
+
+      function renderProfileAndHeader() {
+        const authGate = document.getElementById("authGateScreen");
+        const mainShell = document.getElementById("mainAppShell");
+        const user = getCurrentUserObj();
+
+        if (!user) {
+          if (authGate) authGate.classList.remove("hidden");
+          if (mainShell) mainShell.classList.add("hidden");
+          return;
+        }
+
+        if (authGate) authGate.classList.add("hidden");
+        if (mainShell) mainShell.classList.remove("hidden");
+        ensureUserDefaults(user);
+
+        const hAvatar = document.getElementById("headerAvatar");
+        const hBadge = document.getElementById("headerBadge");
+        const hTokens = document.getElementById("headerTokens");
+        const authBtn = document.getElementById("authActionBtn");
+
+        if (hAvatar) hAvatar.src = user.avatar || DEFAULT_AVATAR;
+        if (hBadge) hBadge.textContent = `@${user.username}`;
+        if (hTokens) hTokens.textContent = `${user.tokens || 0} 🪙`;
+        if (authBtn) authBtn.textContent = `@${user.username}`;
+
+        const pAvatar = document.getElementById("profileAvatarPreview");
+        const pUser = document.getElementById("profileUsernameText");
+        const pRole = document.getElementById("profileRoleText");
+        const pBannerInput = document.getElementById("customBannerUrlInput");
+
+        if (pAvatar) pAvatar.src = user.avatar || DEFAULT_AVATAR;
+        if (pUser) pUser.textContent = `@${user.username}`;
+        if (pRole) pRole.textContent = isOwnerUser(user) ? "حساب موثّق" : "عضو في رفيق المسلم";
+        if (pBannerInput && document.activeElement !== pBannerInput) {
+          pBannerInput.value = user.customBanner || "";
+        }
+      }
+
+      function renderTabs() {
+        const user = getCurrentUserObj();
+        if (state.activeTab === "owner" && !isOwnerUser(user)) {
+          state.activeTab = "prayers";
+        }
+
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.add("hidden");
+        });
+        const activePanel = document.getElementById(`tab-${state.activeTab}`);
+        if (activePanel) activePanel.classList.remove("hidden");
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const tabName = btn.getAttribute("data-tab");
+          const isCurrent = tabName === state.activeTab;
+          if (tabName === "owner") {
+            btn.style.background = isCurrent ? "var(--accent-strong)" : "";
+            btn.style.color = isCurrent ? "#ffffff" : "var(--gold)";
+            return;
+          }
+          if (isCurrent) {
+            btn.style.background = "var(--accent-strong)";
+            btn.style.color = "#ffffff";
+            btn.classList.remove("soft-box");
+          } else {
+            btn.style.background = "";
+            btn.style.color = "";
+            btn.classList.add("soft-box");
+          }
+        });
+      }
+
+      const quranSurahCache = {};
+      let quranSurahList = [];
+
+      const FALLBACK_QURAN_SURAHS = [
+        {
+          number: 1,
+          name: "الفاتحة",
+          revelationType: "مكية",
+          numberOfAyahs: 7,
+          ayahs: [
+            { numberInSurah: 1, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" },
+            { numberInSurah: 2, text: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ" },
+            { numberInSurah: 3, text: "الرَّحْمَٰنِ الرَّحِيمِ" },
+            { numberInSurah: 4, text: "مَالِكِ يَوْمِ الدِّينِ" },
+            { numberInSurah: 5, text: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ" },
+            { numberInSurah: 6, text: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ" },
+            { numberInSurah: 7, text: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ" }
+          ]
+        },
+        {
+          number: 112,
+          name: "الإخلاص",
+          revelationType: "مكية",
+          numberOfAyahs: 4,
+          ayahs: [
+            { numberInSurah: 1, text: "قُلْ هُوَ اللَّهُ أَحَدٌ" },
+            { numberInSurah: 2, text: "اللَّهُ الصَّمَدُ" },
+            { numberInSurah: 3, text: "لَمْ يَلِدْ وَلَمْ يُولَدْ" },
+            { numberInSurah: 4, text: "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ" }
+          ]
+        },
+        {
+          number: 113,
+          name: "الفلق",
+          revelationType: "مكية",
+          numberOfAyahs: 5,
+          ayahs: [
+            { numberInSurah: 1, text: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ" },
+            { numberInSurah: 2, text: "مِنْ شَرِّ مَا خَلَقَ" },
+            { numberInSurah: 3, text: "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ" },
+            { numberInSurah: 4, text: "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ" },
+            { numberInSurah: 5, text: "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ" }
+          ]
+        },
+        {
+          number: 114,
+          name: "الناس",
+          revelationType: "مكية",
+          numberOfAyahs: 6,
+          ayahs: [
+            { numberInSurah: 1, text: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ" },
+            { numberInSurah: 2, text: "مَلِكِ النَّاسِ" },
+            { numberInSurah: 3, text: "إِلَٰهِ النَّاسِ" },
+            { numberInSurah: 4, text: "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ" },
+            { numberInSurah: 5, text: "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ" },
+            { numberInSurah: 6, text: "مِنَ الْجِنَّةِ وَالنَّاسِ" }
+          ]
+        }
+      ];
+
+      function populateQuranSelect() {
+        const sel = document.getElementById("quranSurahSelect");
+        if (!sel) return;
+        const list = quranSurahList.length > 0 ? quranSurahList : FALLBACK_QURAN_SURAHS;
+        sel.innerHTML = list.map((s) => `<option value="${s.number}">${s.number}. سورة ${escapeHtml(s.name)}</option>`).join("");
+        sel.value = String(state.quranSurahNumber || 1);
+      }
+
+      async function loadQuranSurah(surahNum) {
+        const num = Math.max(1, Math.min(114, Number(surahNum) || 1));
+        state.quranSurahNumber = num;
+        saveState();
+
+        const metaEl = document.getElementById("quranSurahMeta");
+        const versesBox = document.getElementById("quranVersesBox");
+        const sel = document.getElementById("quranSurahSelect");
+        if (sel && sel.value !== String(num)) sel.value = String(num);
+        if (versesBox) {
+          versesBox.style.fontSize = `${state.quranFontSize || 22}px`;
+        }
+
+        const localFallback = FALLBACK_QURAN_SURAHS.find((s) => s.number === num);
+        if (quranSurahCache[num]) {
+          renderQuranSurahData(quranSurahCache[num]);
+          return;
+        }
+
+        if (versesBox) versesBox.textContent = "جاري تحميل آيات السورة...";
+        try {
+          if (quranSurahList.length === 0) {
+            const listRes = await fetch("https://api.alquran.cloud/v1/surah");
+            const listJson = await listRes.json();
+            if (listJson && Array.isArray(listJson.data) && listJson.data.length === 114) {
+              quranSurahList = listJson.data;
+              populateQuranSelect();
+            }
+          }
+
+          const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+          const json = await res.json();
+          if (json && json.data && Array.isArray(json.data.ayahs)) {
+            quranSurahCache[num] = json.data;
+            renderQuranSurahData(json.data);
+            return;
+          }
+        } catch (_err) {
+          // الانتقال إلى السور المحفوظة محلياً في حال انقطاع الإنترنت
+        }
+
+        if (localFallback) {
+          if (metaEl) {
+            metaEl.textContent = `سورة ${localFallback.name} • ${localFallback.revelationType} • ${localFallback.numberOfAyahs} آيات`;
+          }
+          renderQuranSurahData(localFallback);
+        } else if (versesBox) {
+          versesBox.textContent = "تعذر تحميل السورة حالياً، يرجى التحقق من اتصال الإنترنت.";
+        }
+      }
+
+      function renderQuranSurahData(surahData) {
+        const metaEl = document.getElementById("quranSurahMeta");
+        const versesBox = document.getElementById("quranVersesBox");
+        if (metaEl) {
+          const rev = surahData.revelationType === "Meccan" ? "مكية" : surahData.revelationType === "Medinan" ? "مدنية" : (surahData.revelationType || "");
+          const count = Array.isArray(surahData.ayahs) ? surahData.ayahs.length : (surahData.numberOfAyahs || "");
+          metaEl.textContent = `سورة ${surahData.name || ""} ${rev ? "• " + rev : ""} ${count ? "• " + count + " آيات" : ""}`;
+        }
+        if (!versesBox || !Array.isArray(surahData.ayahs)) return;
+
+        versesBox.style.fontSize = `${state.quranFontSize || 22}px`;
+        versesBox.innerHTML = surahData.ayahs
+          .map((a) => `<span>${escapeHtml(a.text)} <span class="inline-flex items-center justify-center text-xs font-extrabold px-2 py-0.5 rounded-full mx-1" style="background: var(--bg-card); color: var(--gold); border: 1px solid var(--border);">﴿${a.numberInSurah}﴾</span> </span>`)
+          .join("");
+      }
+
+      function refreshUI() {
+        applyCustomization();
+        formatDates();
+        updatePrayers();
+        loadQuranSurah(state.quranSurahNumber || 1);
+        renderTasbeeh();
+        renderStore();
+        renderFriendsAndLeaderboard();
+        renderOwnerPanel();
+        renderProfileAndHeader();
+        renderTabs();
+      }
+
+      function setAuthMode(mode) {
+        state.authMode = mode === "register" ? "register" : "login";
+        const loginBtn = document.getElementById("modeLoginBtn");
+        const regBtn = document.getElementById("modeRegisterBtn");
+        const submitBtn = document.getElementById("authSubmitBtn");
+        const headingTitle = document.getElementById("authHeadingTitle");
+
+        if (state.authMode === "login") {
+          if (loginBtn) { loginBtn.style.background = "var(--accent-strong)"; loginBtn.classList.add("text-white"); }
+          if (regBtn) { regBtn.style.background = ""; regBtn.classList.remove("text-white"); }
+          if (submitBtn) submitBtn.textContent = "دخول إلى التطبيق";
+          if (headingTitle) headingTitle.textContent = "مرحلة تسجيل الدخول";
+        } else {
+          if (regBtn) { regBtn.style.background = "var(--accent-strong)"; regBtn.classList.add("text-white"); }
+          if (loginBtn) { loginBtn.style.background = ""; loginBtn.classList.remove("text-white"); }
+          if (submitBtn) submitBtn.textContent = "إنشاء الحساب الآن";
+          if (headingTitle) headingTitle.textContent = "مرحلة إنشاء حساب جديد";
+        }
+      }
+
+      function bindEvents() {
+        document.getElementById("modeLoginBtn")?.addEventListener("click", () => setAuthMode("login"));
+        document.getElementById("modeRegisterBtn")?.addEventListener("click", () => setAuthMode("register"));
+
+        document.getElementById("authActionBtn")?.addEventListener("click", () => {
+          if (state.currentUser) {
+            state.activeTab = "profile";
+            refreshUI();
+          }
+        });
+
+        document.getElementById("authForm")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const rawUser = document.getElementById("authUsername")?.value || "";
+          const rawPass = document.getElementById("authPassword")?.value || "";
+          const username = rawUser.trim();
+          const password = rawPass.trim();
+
+          if (!username || username.length < 2) {
+            showToast("أدخل يوزر نيم صحيحاً (حرفين على الأقل)");
+            return;
+          }
+          if (password.length < 4) {
+            showToast("كلمة المرور يجب أن تكون 4 أحرف على الأقل");
+            return;
+          }
+
+          const passHash = simpleHash(password);
+
+          if (state.authMode === "register") {
+            const normNew = normalizeUsername(username);
+            const duplicate = state.users.some(
+              (u) => normalizeUsername(u.username) === normNew || u.username === username
+            );
+            if (duplicate) {
+              showToast("هذا اليوزر نيم مستخدم بالفعل ولا يمكن تكراره");
+              return;
+            }
+
+            const wantsOwner = isExactOwnerUsername(username);
+            const ownerAlreadyExists = state.users.some((u) => isOwnerUser(u));
+            if (wantsOwner && ownerAlreadyExists) {
+              showToast("حساب الأونر «عبدالرحمن» موجود بالفعل ولا يمكن تكراره");
+              return;
+            }
+
+            const newUser = {
+              username,
+              passwordHash: passHash,
+              role: wantsOwner ? "owner" : "user",
+              tokens: wantsOwner ? 100 : 25,
+              tasbeehCount: 0,
+              dhikrPhrase: "سبحان الله وبحمده",
+              avatar: DEFAULT_AVATAR,
+              customBanner: "",
+              ownedItems: ["theme_ramadan_night"],
+              activeTheme: "ramadan-night",
+              activeShape: "rounded",
+              activeDecor: [],
+              friends: []
+            };
+
+            state.users.push(newUser);
+            state.currentUser = newUser.username;
+            if (wantsOwner) state.activeTab = "owner";
+            saveState(newUser);
+            refreshUI();
+            showToast(`تم إنشاء الحساب «${newUser.username}» بنجاح`);
+          } else {
+            const found = state.users.find((u) => u.username === username);
+            if (!found) {
+              showToast("هذا اليوزر نيم غير مسجل؛ اختر «حساب جديد» للتسجيل");
+              return;
+            }
+            if (found.passwordHash !== passHash) {
+              showToast("كلمة المرور غير صحيحة");
+              return;
+            }
+            ensureUserDefaults(found);
+            if (isExactOwnerUsername(found.username)) {
+              found.role = "owner";
+            }
+            state.currentUser = found.username;
+            saveState();
+            refreshUI();
+            showToast(`أهلاً بك @${found.username}`);
+          }
+        });
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.getAttribute("data-tab");
+            if (tab === "owner" && !isOwnerUser(getCurrentUserObj())) {
+              return;
+            }
+            state.activeTab = tab;
+            renderTabs();
+          });
+        });
+
+        document.getElementById("citySelect")?.addEventListener("change", (e) => {
+          state.city = e.target.value;
+          saveState();
+          updatePrayers();
+        });
+
+        populateQuranSelect();
+        document.getElementById("quranSurahSelect")?.addEventListener("change", (e) => {
+          loadQuranSurah(Number(e.target.value));
+        });
+
+        document.getElementById("quranPrevSurahBtn")?.addEventListener("click", () => {
+          const prev = state.quranSurahNumber > 1 ? state.quranSurahNumber - 1 : 114;
+          loadQuranSurah(prev);
+        });
+
+        document.getElementById("quranNextSurahBtn")?.addEventListener("click", () => {
+          const next = state.quranSurahNumber < 114 ? state.quranSurahNumber + 1 : 1;
+          loadQuranSurah(next);
+        });
+
+        document.getElementById("quranFontSmallerBtn")?.addEventListener("click", () => {
+          state.quranFontSize = Math.max(16, (state.quranFontSize || 22) - 2);
+          saveState();
+          const box = document.getElementById("quranVersesBox");
+          if (box) box.style.fontSize = `${state.quranFontSize}px`;
+        });
+
+        document.getElementById("quranFontLargerBtn")?.addEventListener("click", () => {
+          state.quranFontSize = Math.min(38, (state.quranFontSize || 22) + 2);
+          saveState();
+          const box = document.getElementById("quranVersesBox");
+          if (box) box.style.fontSize = `${state.quranFontSize}px`;
+        });
+
+        document.getElementById("quranCompleteSurahBtn")?.addEventListener("click", () => {
+          const user = getCurrentUserObj();
+          if (!user) {
+            showToast("سجّل دخولك أولاً لاستلام التوكنز");
+            return;
+          }
+          ensureUserDefaults(user);
+          const todayKey = getTodayDateKey(new Date());
+          const claimKey = `${todayKey}_surah_${state.quranSurahNumber}`;
+          if (user.completedSurahs.includes(claimKey)) {
+            showToast("لقد استلمت مكافأة قراءة هذه السورة اليوم بالفعل");
+            return;
+          }
+          user.completedSurahs.push(claimKey);
+          user.tokens = (user.tokens || 0) + 15;
+          saveState(user);
+          refreshUI();
+          showToast("تقبّل الله قراءتك! حصلت على +15 توكن");
+        });
+
+        document.querySelectorAll(".store-cat-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.storeFilter = btn.getAttribute("data-store-cat") || "all";
+            renderStore();
+          });
+        });
+
+        document.getElementById("playAdhanBtn")?.addEventListener("click", () => {
+          playAdhanAudio("تشغيل الأذان");
+        });
+
+        document.getElementById("stopAdhanBtn")?.addEventListener("click", () => {
+          stopAdhanAudio();
+        });
+
+        document.getElementById("autoAdhanToggle")?.addEventListener("change", (e) => {
+          state.autoAdhan = Boolean(e.target.checked);
+          saveState();
+        });
+
+        document.getElementById("sheikhSelect")?.addEventListener("change", (e) => {
+          const chosen = SHEIKH_ADHAN_SOURCES[e.target.value] ? e.target.value : "alafasy";
+          state.sheikhVoice = chosen;
+          saveState();
+          setAdhanStatus(`جاهز — ${SHEIKH_ADHAN_SOURCES[chosen].label}`);
+        });
+
+        document.getElementById("adhanAudio")?.addEventListener("ended", () => {
+          stopAdhanLyricsDisplay();
+          setAdhanStatus("اكتمل الأذان — تقبّل الله صلاتكم");
+        });
+
+        document.getElementById("dhikrPhraseSelect")?.addEventListener("change", (e) => {
+          const user = getCurrentUserObj();
+          if (user) {
+            user.dhikrPhrase = e.target.value;
+            saveState(user);
+          }
+          const disp = document.getElementById("dhikrDisplay");
+          if (disp) disp.textContent = e.target.value;
+        });
+
+        document.getElementById("tasbeehTapBtn")?.addEventListener("click", () => {
+          const user = getCurrentUserObj();
+          if (!user) {
+            showToast("سجّل دخولك أولاً لحفظ التسبيح وكسب التوكنز");
+            return;
+          }
+          ensureUserDefaults(user);
+          user.tasbeehCount += 1;
+          let earned = 1;
+          if (user.tasbeehCount % 33 === 0) {
+            earned += 10;
+            showToast("أحسنت! أتممت 33 تسبيحة وحصلت على +10 توكن مكافأة");
+          }
+          user.tokens += earned;
+          saveState(user);
+          refreshUI();
+        });
+
+        document.getElementById("tasbeehResetBtn")?.addEventListener("click", () => {
+          const user = getCurrentUserObj();
+          if (!user) return;
+          user.tasbeehCount = 0;
+          saveState(user);
+          refreshUI();
+          showToast("تم تصفير عداد التسبيح");
+        });
+
+        document.getElementById("hijriPlusBtn")?.addEventListener("click", () => {
+          state.hijriOffset = (state.hijriOffset || 0) + 1;
+          saveState();
+          formatDates();
+        });
+
+        document.getElementById("hijriMinusBtn")?.addEventListener("click", () => {
+          state.hijriOffset = (state.hijriOffset || 0) - 1;
+          saveState();
+          formatDates();
+        });
+
+        document.getElementById("converterDateInput")?.addEventListener("change", (e) => {
+          const resBox = document.getElementById("convertedHijriResult");
+          if (!resBox || !e.target.value) return;
+          const parts = e.target.value.split("-").map(Number);
+          const dt = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+          const hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+          }).format(dt);
+          resBox.textContent = `${hijri} هـ`;
+        });
+
+        document.getElementById("addFriendForm")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const user = getCurrentUserObj();
+          if (!user) {
+            showToast("سجّل دخولك أولاً لإضافة الأصدقاء");
+            return;
+          }
+          ensureUserDefaults(user);
+          const inputEl = document.getElementById("friendUsernameInput");
+          const targetUsername = String(inputEl?.value || "").trim();
+          if (!targetUsername) return;
+
+          if (targetUsername === user.username) {
+            showToast("لا يمكنك إضافة اليوزر نيم الخاص بك كصديق");
+            return;
+          }
+
+          const targetAccount = state.users.find((u) => u.username === targetUsername);
+          if (!targetAccount) {
+            showToast("لا يوجد حساب بهذا اليوزر نيم الدقيق");
+            return;
+          }
+
+          if (user.friends.includes(targetUsername)) {
+            showToast("هذا الصديق مضاف بالفعل في قائمتك");
+            return;
+          }
+
+          user.friends.push(targetUsername);
+          if (inputEl) inputEl.value = "";
+          saveState(user);
+          refreshUI();
+          showToast(`تمت إضافة @${targetUsername} إلى قائمة الأصدقاء`);
+        });
+
+        document.getElementById("avatarUploadInput")?.addEventListener("change", (e) => {
+          const user = getCurrentUserObj();
+          if (!user) {
+            showToast("سجّل دخولك أولاً لتغيير الصورة الشخصية");
+            return;
+          }
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              const size = 160;
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext("2d");
+              if (ctx) {
+                ctx.drawImage(img, 0, 0, size, size);
+                user.avatar = canvas.toDataURL("image/jpeg", 0.8);
+                saveState(user);
+                refreshUI();
+                showToast("تم تحديث الصورة الشخصية بنجاح");
+              }
+            };
+            img.src = String(reader.result || "");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById("applyAvatarUrlBtn")?.addEventListener("click", () => {
+          const user = getCurrentUserObj();
+          if (!user) return;
+          const urlInput = document.getElementById("customAvatarUrlInput");
+          const val = String(urlInput?.value || "").trim();
+          if (!val) {
+            showToast("اكتب رابط صورة صحيح أولاً");
+            return;
+          }
+          user.avatar = val;
+          if (urlInput) urlInput.value = "";
+          saveState(user);
+          refreshUI();
+          showToast("تم تطبيق الصورة الشخصية بمزاجك");
+        });
+
+        document.getElementById("applyBannerUrlBtn")?.addEventListener("click", () => {
+          const user = getCurrentUserObj();
+          if (!user) return;
+          const bannerInput = document.getElementById("customBannerUrlInput");
+          const val = String(bannerInput?.value || "").trim();
+          if (!val) {
+            showToast("اكتب رابط صورة الخلفية أولاً");
+            return;
+          }
+          user.customBanner = val;
+          saveState(user);
+          refreshUI();
+          showToast("تم تطبيق صورة الخلفية بمزاجك");
+        });
+
+        document.getElementById("clearBannerBtn")?.addEventListener("click", () => {
+          const user = getCurrentUserObj();
+          if (!user) return;
+          user.customBanner = "";
+          const bannerInput = document.getElementById("customBannerUrlInput");
+          if (bannerInput) bannerInput.value = "";
+          saveState(user);
+          refreshUI();
+          showToast("تمت إزالة صورة الخلفية");
+        });
+
+        document.getElementById("logoutBtn")?.addEventListener("click", () => {
+          stopAdhanAudio();
+          state.currentUser = null;
+          state.activeTab = "prayers";
+          saveState();
+          refreshUI();
+          showToast("تم تسجيل الخروج");
+        });
+
+        document.getElementById("deleteSelfBtn")?.addEventListener("click", () => {
+          const user = getCurrentUserObj();
+          if (!user) return;
+          if (isOwnerUser(user)) {
+            showToast("لا يمكن حذف حساب الأونر «عبدالرحمن»");
+            return;
+          }
+          const removedName = user.username;
+          state.users = state.users.filter((u) => u.username !== removedName);
+          state.users.forEach((u) => {
+            if (Array.isArray(u.friends)) {
+              u.friends = u.friends.filter((f) => f !== removedName);
+            }
+          });
+          state.currentUser = null;
+          state.activeTab = "prayers";
+          saveState(null, removedName);
+          refreshUI();
+          showToast(`تم حذف الحساب «${removedName}»`);
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        loadState();
+        setAuthMode(state.authMode);
+        initDatabase();
+
+        const sheikhSel = document.getElementById("sheikhSelect");
+        const autoToggle = document.getElementById("autoAdhanToggle");
+        const volSlider = document.getElementById("adhanVolume");
+        const volPct = document.getElementById("volumePercent");
+
+        if (sheikhSel) {
+          sheikhSel.value = SHEIKH_ADHAN_SOURCES[state.sheikhVoice] ? state.sheikhVoice : "alafasy";
+        }
+        if (autoToggle) autoToggle.checked = Boolean(state.autoAdhan);
+        if (volSlider) volSlider.value = String(state.adhanVolume ?? 0.85);
+        if (volPct) volPct.textContent = `${Math.round((state.adhanVolume ?? 0.85) * 100)}%`;
+
+        const initialSheikh = SHEIKH_ADHAN_SOURCES[state.sheikhVoice] || SHEIKH_ADHAN_SOURCES.alafasy;
+        setAdhanStatus(`جاهز — ${initialSheikh.label}`);
+
+        bindEvents();
+        refreshUI();
+        setInterval(updatePrayers, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>
