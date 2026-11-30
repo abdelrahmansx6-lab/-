@@ -2469,6 +2469,151 @@
         bindEvents();
         refreshUI();
         setInterval(updatePrayers, 1000);
+        (function attachFirestoreSync() {
+  let syncTimer = null;
+  let unsubscribeUsers = null;
+
+  function ready() {
+    return Boolean(window.firebaseDB && window.fsDoc && window.fsSetDoc && window.fsCollection);
+  }
+
+  function cleanUser(u) {
+    if (!u || !u.username) return null;
+    if (typeof ensureUserDefaults === "function") ensureUserDefaults(u);
+    return {
+      username: String(u.username).trim(),
+      avatar: u.avatar || (typeof DEFAULT_AVATAR !== "undefined" ? DEFAULT_AVATAR : ""),
+      tasbeehCount: Number(u.tasbeehCount) || 0,
+      tokens: Number(u.tokens) || 0,
+      friends: Array.isArray(u.friends) ? [...new Set(u.friends.map((x) => String(x).trim()).filter(Boolean))] : []
+    };
+  }
+
+  async function pushUserToCloud(targetObj) {
+    if (!ready()) return;
+    const u = cleanUser(targetObj || (typeof getCurrentUserObj === "function" ? getCurrentUserObj() : null));
+    if (!u) return;
+
+    try {
+      const ref = window.fsDoc(window.firebaseDB, "users", u.username);
+      await window.fsSetDoc(ref, u, { merge: true });
+    } catch (err) {
+      console.error("Firestore sync error:", err);
+    }
+  }
+
+  if (typeof saveState === "function" && !saveState.__cloudWrapped) {
+    const origSaveState = saveState;
+    saveState = function (maybeUser, ...rest) {
+      const res = origSaveState.apply(this, [maybeUser, ...rest]);
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        pushUserToCloud(maybeUser);
+      }, 300);
+      return res;
+    };
+    saveState.__cloudWrapped = true;
+  }
+
+  async function pullAllUsersOnce() {
+    if (!ready() || !window.fsGetDocs || !window.state || !Array.isArray(window.state.users)) return;
+    try {
+      const snap = await window.fsGetDocs(window.fsCollection(window.firebaseDB, "users"));
+      const me = typeof getCurrentUserObj === "function" ? getCurrentUserObj() : null;
+      const myName = me ? me.username : null;
+
+      snap.forEach((docSnap) => {
+        const d = docSnap.data();
+        if (!d || !d.username) return;
+        const uname = String(d.username).trim();
+        const idx = state.users.findIndex((x) => x.username === uname);
+        const cloudRecord = {
+          username: uname,
+          avatar: d.avatar || (typeof DEFAULT_AVATAR !== "undefined" ? DEFAULT_AVATAR : ""),
+          tasbeehCount: Number(d.tasbeehCount) || 0,
+          tokens: Number(d.tokens) || 0,
+          friends: Array.isArray(d.friends) ? d.friends : []
+        };
+
+        if (idx === -1) {
+          state.users.push(cloudRecord);
+        } else if (uname !== myName) {
+          state.users[idx] = {
+            ...state.users[idx],
+            avatar: cloudRecord.avatar || state.users[idx].avatar,
+            tasbeehCount: Math.max(Number(state.users[idx].tasbeehCount) || 0, cloudRecord.tasbeehCount),
+            tokens: Math.max(Number(state.users[idx].tokens) || 0, cloudRecord.tokens)
+          };
+        }
+      });
+
+      if (typeof refreshUI === "function") refreshUI();
+    } catch (err) {
+      console.error("Firestore pull error:", err);
+    }
+  }
+
+  const friendForm = document.getElementById("addFriendForm");
+  const friendInput = document.getElementById("friendUsernameInput");
+
+  if (friendForm && friendInput && !friendForm.__cloudBound) {
+    friendForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const me = typeof getCurrentUserObj === "function" ? getCurrentUserObj() : null;
+      if (!me) return;
+      if (typeof ensureUserDefaults === "function") ensureUserDefaults(me);
+
+      const targetName = friendInput.value.trim();
+      if (!targetName) return;
+
+      if (targetName === me.username) {
+        if (typeof showToast === "function") showToast("لا يمكنك إضافة حسابك كصديق");
+        return;
+      }
+
+      await pullAllUsersOnce();
+      const found = state.users.find((u) => u.username === targetName);
+      if (!found) {
+        if (typeof showToast === "function") showToast("لم يتم العثور على هذا اليوزر نيم في قاعدة البيانات");
+        return;
+      }
+
+      if (!me.friends.includes(targetName)) {
+        me.friends.push(targetName);
+      }
+
+      friendInput.value = "";
+      saveState(me);
+      await pushUserToCloud(me);
+      if (typeof refreshUI === "function") refreshUI();
+      if (typeof showToast === "function") showToast(`تمت إضافة ${targetName} بنجاح`);
+    }, true);
+    friendForm.__cloudBound = true;
+  }
+
+  function bootCloudSync() {
+    if (!ready()) {
+      setTimeout(bootCloudSync, 250);
+      return;
+    }
+    pushUserToCloud();
+    pullAllUsersOnce();
+
+    if (window.fsOnSnapshot && !unsubscribeUsers) {
+      unsubscribeUsers = window.fsOnSnapshot(window.fsCollection(window.firebaseDB, "users"), () => {
+        pullAllUsersOnce();
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootCloudSync);
+  } else {
+    bootCloudSync();
+  }
+})();
       });
     })();
   </script>
@@ -2478,9 +2623,12 @@
       navigator.serviceWorker.register("/sw.js");
     });
   }
-</script><script type="module">
+<script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, doc, setDoc, getDoc, updateDoc, arrayUnion, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import {
+    getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
+    arrayUnion, collection, getDocs, onSnapshot
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyBrp5dH1L2Qcnq1Xdx2Lbcn6_bCygL4In8",
@@ -2500,8 +2648,9 @@
   window.fsSetDoc = setDoc;
   window.fsGetDoc = getDoc;
   window.fsUpdateDoc = updateDoc;
+  window.fsDeleteDoc = deleteDoc;
   window.fsArrayUnion = arrayUnion;
   window.fsCollection = collection;
   window.fsGetDocs = getDocs;
-</script></body>
-</html>
+  window.fsOnSnapshot = onSnapshot;
+</script>
