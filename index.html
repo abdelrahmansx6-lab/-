@@ -2478,5 +2478,30 @@
       navigator.serviceWorker.register("/sw.js");
     });
   }
+</script><script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, setDoc, getDoc, updateDoc, arrayUnion, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBrp5dH1L2Qcnq1Xdx2Lbcn6_bCygL4In8",
+    authDomain: "rafeaqu-el-muslim.firebaseapp.com",
+    projectId: "rafeaqu-el-muslim",
+    storageBucket: "rafeaqu-el-muslim.firebasestorage.app",
+    messagingSenderId: "717874259612",
+    appId: "1:717874259612:web:f77184d744412423ec6f59",
+    measurementId: "G-XNSJY4BWB2"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.firebaseDB = db;
+  window.fsDoc = doc;
+  window.fsSetDoc = setDoc;
+  window.fsGetDoc = getDoc;
+  window.fsUpdateDoc = updateDoc;
+  window.fsArrayUnion = arrayUnion;
+  window.fsCollection = collection;
+  window.fsGetDocs = getDocs;
 </script></body>
 </html>
