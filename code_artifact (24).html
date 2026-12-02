@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الآلة الحاسبة الذكية - Cyberpunk Edition</title>
+    <!-- استيراد خط Tajawal للغة العربية وخط JetBrains Mono للأرقام والمعادلات -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            black: '#050508',
+                            dark: '#0b0b12',
+                            card: 'rgba(18, 18, 28, 0.75)',
+                            purple: '#a855f7',
+                            neon: '#c084fc',
+                            glow: '#9333ea',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4'
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 15px rgba(168, 85, 247, 0.4), 0 0 30px rgba(168, 85, 247, 0.15)',
+                        'neon-strong': '0 0 20px rgba(192, 132, 252, 0.7), 0 0 40px rgba(147, 51, 234, 0.4)',
+                        'neon-pink': '0 0 15px rgba(236, 72, 153, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تخصيص شريط التمرير وإضافة تأثيرات الزجاج والنيون */
+        body {
+            background-color: #050508;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(147, 51, 234, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.1) 0%, transparent 40%),
+                linear-gradient(rgba(168, 85, 247, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(16, 16, 26, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+        }
+
+        .calc-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calc-btn:active, .calc-btn.active-key {
+            transform: scale(0.93);
+        }
+
+        .calc-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .calc-btn:hover::after {
+            opacity: 1;
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(11, 11, 18, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(168, 85, 247, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(192, 132, 252, 0.8);
+        }
+
+        /* إخفاء أسهم حقول الإدخال الرقمية */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 md:p-6 selection:bg-purple-500 selection:text-white">
+
+    <!-- إشعار منبثق (Toast Notification) بدلاً من alert -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+        <div class="glass-panel border-purple-500 shadow-neon px-5 py-2.5 rounded-full flex items-center gap-2 text-sm font-bold text-purple-200">
+            <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
+            <span id="toast-msg">تم النسخ بنجاح</span>
+        </div>
+    </div>
+
+    <!-- الحاوية الرئيسية للتطبيق -->
+    <main class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 items-stretch">
+        
+        <!-- القسم الرئيسي: الآلة الحاسبة ومحول الوحدات (8 أعمدة على الشاشات الكبيرة) -->
+        <section class="lg:col-span-8 glass-panel rounded-3xl p-4 sm:p-6 shadow-neon flex flex-col justify-between relative overflow-hidden">
+            
+            <!-- خط إضاءة علوي نيون -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-purple-500 to-transparent opacity-80"></div>
+
+            <!-- الشريط العلوي للتنقل بين الأوضاع -->
+            <header class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-purple-500/20 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-purple-600/20 border border-purple-500/50 flex items-center justify-center shadow-neon">
+                        <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold bg-gradient-to-l from-purple-300 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                            حاسبة النيون الذكية
+                        </h1>
+                        <p class="text-[11px] text-gray-400 hidden sm:block">تدعم لوحة المفاتيح بالكامل • دقة متناهية</p>
+                    </div>
+                </div>
+
+                <!-- أزرار التبديل بين الأوضاع -->
+                <nav class="flex bg-black/50 p-1 rounded-2xl border border-purple-500/20 w-full sm:w-auto justify-between sm:justify-start">
+                    <button onclick="switchTab('standard')" id="tab-standard" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-purple-600 text-white shadow-neon">
+                        قياسي
+                    </button>
+                    <button onclick="switchTab('scientific')" id="tab-scientific" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-gray-400 hover:text-purple-300 transition-all">
+                        علمي
+                    </button>
+                    <button onclick="switchTab('converter')" id="tab-converter" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-gray-400 hover:text-purple-300 transition-all">
+                        محول الوحدات
+                    </button>
+                </nav>
+            </header>
+
+            <!-- واجهة الآلة الحاسبة (القياسية والعلمية) -->
+            <div id="calculator-view" class="flex flex-col flex-grow justify-between">
+                
+                <!-- شاشة العرض (Display) -->
+                <div class="bg-black/60 border border-purple-500/30 rounded-2xl p-4 sm:p-5 mb-4 relative group shadow-inner">
+                    <!-- شريط الحالة العلوي داخل الشاشة -->
+                    <div class="flex items-center justify-between text-xs mb-2">
+                        <div class="flex items-center gap-2">
+                            <!-- زر التبديل بين DEG و RAD (يظهر في الوضع العلمي) -->
+                            <button id="angle-toggle" onclick="toggleAngleMode()" class="hidden px-2.5 py-0.5 rounded-md bg-purple-900/40 border border-purple-500/40 text-purple-300 font-mono font-bold hover:bg-purple-600 hover:text-white transition-all">
+                                DEG
+                            </button>
+                            <span id="memory-indicator" class="hidden text-pink-400 font-mono font-bold">M</span>
+                        </div>
+                        
+                        <!-- زر نسخ النتيجة -->
+                        <button onclick="copyResult()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-purple-600/30 border border-white/10 hover:border-purple-500/50 text-gray-300 hover:text-white transition-all text-xs">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>نسخ</span>
+                        </button>
+                    </div>
+
+                    <!-- المعادلة السابقة / الحالية (LTR لوضوح الأرقام والعمليات) -->
+                    <div dir="ltr" id="expression-display" class="font-mono text-gray-400 text-sm sm:text-base h-6 overflow-x-auto whitespace-nowrap text-right mb-1 tracking-wider">
+                        0
+                    </div>
+
+                    <!-- النتيجة الرئيسية (LTR) -->
+                    <div dir="ltr" id="result-display" class="font-mono text-3xl sm:text-5xl font-bold text-white tracking-tight overflow-x-auto whitespace-nowrap text-right drop-shadow-[0_0_10px_rgba(192,132,252,0.4)]">
+                        0
+                    </div>
+                </div>
+
+                <!-- لوحة الأزرار العلمية (مخفية افتراضياً في الوضع القياسي) -->
+                <div id="scientific-keypad" dir="ltr" class="hidden grid-cols-5 gap-2 mb-2.5">
+                    <button onclick="appendFunc('sin(')" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">sin</button>
+                    <button onclick="appendFunc('cos(')" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">cos</button>
+                    <button onclick="appendFunc('tan(')" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">tan</button>
+                    <button onclick="appendFunc('log(')" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">log</button>
+                    <button onclick="appendFunc('ln(')" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">ln</button>
+
+                    <button onclick="appendText('(')" data-key="(" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-200 font-mono text-xs sm:text-sm font-semibold">(</button>
+                    <button onclick="appendText(')')" data-key=")" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-200 font-mono text-xs sm:text-sm font-semibold">)</button>
+                    <button onclick="appendPower(2)" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">x²</button>
+                    <button onclick="appendText('^')" data-key="^" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">xʸ</button>
+                    <button onclick="appendFunc('√(')" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">√</button>
+
+                    <button onclick="appendConstant('π')" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-pink-300 font-mono text-xs sm:text-sm font-semibold">π</button>
+                    <button onclick="appendConstant('e')" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-pink-300 font-mono text-xs sm:text-sm font-semibold">e</button>
+                    <button onclick="appendText('!')" data-key="!" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">n!</button>
+                    <button onclick="appendFunc('1/(')" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">1/x</button>
+                    <button onclick="appendFunc('abs(')" class="calc-btn py-2.5 rounded-xl bg-purple-950/40 border border-purple-500/20 hover:border-purple-400/60 text-purple-300 font-mono text-xs sm:text-sm font-semibold">|x|</button>
+                </div>
+
+                <!-- لوحة الأزرار القياسية (LTR لترتيب الأرقام القياسي 7-8-9 في الأعلى) -->
+                <div dir="ltr" class="grid grid-cols-4 gap-2.5 sm:gap-3">
+                    <!-- الصف الأول -->
+                    <button onclick="clearAll()" data-key="Escape" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-pink-600/20 border border-pink-500/40 hover:bg-pink-600/30 hover:shadow-neon-pink text-pink-300 font-sans font-bold text-sm sm:text-base">
+                        مسح الكل
+                    </button>
+                    <button onclick="backspace()" data-key="Backspace" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/5 border border-white/10 hover:border-purple-500/50 text-purple-300 font-mono text-lg flex items-center justify-center">
+                        ⌫
+                    </button>
+                    <button onclick="appendText('%')" data-key="%" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-purple-900/30 border border-purple-500/30 hover:border-purple-400 text-purple-300 font-mono text-lg sm:text-xl font-bold">
+                        %
+                    </button>
+                    <button onclick="appendOperator('÷')" data-key="/" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-purple-600/30 border border-purple-500/50 hover:bg-purple-600/50 text-purple-200 font-mono text-xl sm:text-2xl font-bold">
+                        ÷
+                    </button>
+
+                    <!-- الصف الثاني -->
+                    <button onclick="appendText('7')" data-key="7" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-semibold">7</button>
+                    <button onclick="appendText('8')" data-key="8" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-semibold">8</button>
+                    <button onclick="appendText('9')" data-key="9" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-semibold">9</button>
+                    <button onclick="appendOperator('×')" data-key="*" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-purple-600/30 border border-purple-500/50 hover:bg-purple-600/50 text-purple-200 font-mono text-xl sm:text-2xl font-bold">
+                        ×
+                    </button>
+
+                    <!-- الصف الثالث -->
+                    <button onclick="appendText('4')" data-key="4" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-semibold">4</button>
+                    <button onclick="appendText('5')" data-key="5" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-semibold">5</button>
+                    <button onclick="appendText('6')" data-key="6" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-semibold">6</button>
+                    <button onclick="appendOperator('-')" data-key="-" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-purple-600/30 border border-purple-500/50 hover:bg-purple-600/50 text-purple-200 font-mono text-xl sm:text-2xl font-bold">
+                        −
+                    </button>
+
+                    <!-- الصف الرابع -->
+                    <button onclick="appendText('1')" data-key="1" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-semibold">1</button>
+                    <button onclick="appendText('2')" data-key="2" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-semibold">2</button>
+                    <button onclick="appendText('3')" data-key="3" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-semibold">3</button>
+                    <button onclick="appendOperator('+')" data-key="+" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-purple-600/30 border border-purple-500/50 hover:bg-purple-600/50 text-purple-200 font-mono text-xl sm:text-2xl font-bold">
+                        +
+                    </button>
+
+                    <!-- الصف الخامس -->
+                    <button onclick="toggleSign()" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-gray-300 font-mono text-lg sm:text-xl font-semibold">
+                        ±
+                    </button>
+                    <button onclick="appendText('0')" data-key="0" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-semibold">0</button>
+                    <button onclick="appendText('.')" data-key="." class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-purple-500/40 hover:bg-white/[0.08] text-white font-mono text-xl sm:text-2xl font-bold">.</button>
+                    <button onclick="calculateResult()" data-key="Enter" class="calc-btn py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-mono text-2xl font-bold shadow-neon-strong">
+                        =
+                    </button>
+                </div>
+            </div>
+
+            <!-- واجهة محول الوحدات (مخفية افتراضياً) -->
+            <div id="converter-view" class="hidden flex-col flex-grow justify-between space-y-5 py-2">
+                <div>
+                    <label class="block text-sm font-bold text-purple-300 mb-2">اختر نوع الوحدة</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button onclick="setConverterCategory('length')" id="cat-length" class="conv-cat-btn py-2.5 px-3 rounded-xl bg-purple-600 text-white font-bold text-sm shadow-neon transition-all">الطول</button>
+                        <button onclick="setConverterCategory('weight')" id="cat-weight" class="conv-cat-btn py-2.5 px-3 rounded-xl bg-white/5 text-gray-400 hover:text-white font-bold text-sm border border-white/10 transition-all">الوزن</button>
+                        <button onclick="setConverterCategory('temp')" id="cat-temp" class="conv-cat-btn py-2.5 px-3 rounded-xl bg-white/5 text-gray-400 hover:text-white font-bold text-sm border border-white/10 transition-all">الحرارة</button>
+                        <button onclick="setConverterCategory('data')" id="cat-data" class="conv-cat-btn py-2.5 px-3 rounded-xl bg-white/5 text-gray-400 hover:text-white font-bold text-sm border border-white/10 transition-all">البيانات</button>
+                    </div>
+                </div>
+
+                <!-- بطاقة التحويل -->
+                <div class="bg-black/50 border border-purple-500/30 rounded-2xl p-5 space-y-5">
+                    <!-- من -->
+                    <div>
+                        <div class="flex justify-between text-xs text-gray-400 mb-1.5">
+                            <span>القيمة المدخلة</span>
+                            <span>من وحدة</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input dir="ltr" type="number" id="conv-input" value="1" oninput="convertUnits()" class="w-full sm:w-3/5 bg-white/5 border border-purple-500/30 focus:border-purple-400 focus:outline-none rounded-xl px-4 py-3 font-mono text-xl text-white">
+                            <select id="conv-from" onchange="convertUnits()" class="w-full sm:w-2/5 bg-[#131320] border border-purple-500/30 focus:border-purple-400 focus:outline-none rounded-xl px-3 py-3 text-sm font-bold text-purple-200"></select>
+                        </div>
+                    </div>
+
+                    <!-- زر التبديل بين الوحدتين -->
+                    <div class="flex justify-center">
+                        <button onclick="swapConverterUnits()" class="p-2.5 rounded-full bg-purple-600/20 border border-purple-500/50 hover:bg-purple-600 hover:text-white text-purple-300 transition-all shadow-neon" title="تبديل الوحدات">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- إلى -->
+                    <div>
+                        <div class="flex justify-between text-xs text-gray-400 mb-1.5">
+                            <span>النتيجة المحولة</span>
+                            <span>إلى وحدة</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div dir="ltr" id="conv-output" class="w-full sm:w-3/5 bg-purple-950/30 border border-purple-500/40 rounded-xl px-4 py-3 font-mono text-xl font-bold text-purple-300 overflow-x-auto">
+                                100
+                            </div>
+                            <select id="conv-to" onchange="convertUnits()" class="w-full sm:w-2/5 bg-[#131320] border border-purple-500/30 focus:border-purple-400 focus:outline-none rounded-xl px-3 py-3 text-sm font-bold text-purple-200"></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="copyConvertedValue()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm shadow-neon flex items-center gap-2 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>نسخ النتيجة</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- القسم الجانبي: سجل العمليات (4 أعمدة على الشاشات الكبيرة) -->
+        <aside class="lg:col-span-4 glass-panel rounded-3xl p-4 sm:p-6 shadow-neon flex flex-col justify-between h-[420px] lg:h-auto">
+            <div>
+                <div class="flex items-center justify-between border-b border-purple-500/20 pb-3.5 mb-4">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h2 class="font-bold text-base sm:text-lg text-white">سجل العمليات</h2>
+                    </div>
+                    <button onclick="clearHistory()" class="text-xs px-2.5 py-1 rounded-lg bg-pink-600/15 hover:bg-pink-600/30 border border-pink-500/30 text-pink-300 transition-all">
+                        مسح السجل
+                    </button>
+                </div>
+
+                <!-- قائمة العمليات السابقة -->
+                <div id="history-list" class="space-y-2.5 overflow-y-auto max-h-[300px] lg:max-h-[450px] pr-1">
+                    <!-- يتم تعبئتها عبر JavaScript -->
+                    <div class="text-center text-gray-500 text-sm py-12">
+                        لا توجد عمليات مسجلة بعد
+                    </div>
+                </div>
+            </div>
+
+            <!-- تلميح اختصارات لوحة المفاتيح -->
+            <div class="mt-4 pt-3 border-t border-white/10 text-[11px] text-gray-400 flex items-center justify-between">
+                <span>اختصارات: <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-purple-300 font-mono">Enter</kbd> للحساب</span>
+                <span><kbd class="px-1.5 py-0.5 bg-white/10 rounded text-purple-300 font-mono">Esc</kbd> للمسح</span>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- منطقة مخفية لنسخ النصوص بأمان -->
+    <textarea id="clipboard-helper" class="fixed -top-96 left-0 opacity-0"></textarea>
+
+    <script>
+        // ==========================================
+        // المتغيرات العامة وحالة التطبيق
+        // ==========================================
+        let currentExpression = '';
+        let lastResult = '0';
+        let isCalculated = false;
+        let angleMode = 'DEG'; // 'DEG' أو 'RAD'
+        let currentTab = 'standard';
+        let historyItems = JSON.parse(localStorage.getItem('cyber_calc_history')) || [];
+
+        const exprDisplay = document.getElementById('expression-display');
+        const resDisplay = document.getElementById('result-display');
+        const historyListEl = document.getElementById('history-list');
+
+        // تهيئة التطبيق عند التحميل
+        window.onload = function() {
+            renderHistory();
+            setConverterCategory('length');
+        };
+
+        // ==========================================
+        // إدارة التبويبات (قياسي / علمي / محول الوحدات)
+        // ==========================================
+        function switchTab(tab) {
+            currentTab = tab;
+            const tabs = ['standard', 'scientific', 'converter'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-purple-600 text-white shadow-neon';
+                } else {
+                    btn.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-gray-400 hover:text-purple-300 transition-all';
+                }
+            });
+
+            const calcView = document.getElementById('calculator-view');
+            const convView = document.getElementById('converter-view');
+            const sciKeypad = document.getElementById('scientific-keypad');
+            const angleToggle = document.getElementById('angle-toggle');
+
+            if (tab === 'converter') {
+                calcView.classList.add('hidden');
+                convView.classList.remove('hidden');
+                convView.classList.add('flex');
+            } else {
+                convView.classList.add('hidden');
+                convView.classList.remove('flex');
+                calcView.classList.remove('hidden');
+
+                if (tab === 'scientific') {
+                    sciKeypad.classList.remove('hidden');
+                    sciKeypad.classList.add('grid');
+                    angleToggle.classList.remove('hidden');
+                } else {
+                    sciKeypad.classList.add('hidden');
+                    sciKeypad.classList.remove('grid');
+                    angleToggle.classList.add('hidden');
+                }
+            }
+        }
+
+        // تبديل نظام الزوايا (DEG / RAD)
+        function toggleAngleMode() {
+            angleMode = angleMode === 'DEG' ? 'RAD' : 'DEG';
+            const btn = document.getElementById('angle-toggle');
+            btn.textContent = angleMode;
+            showToast(`تم التحويل إلى نظام ${angleMode === 'DEG' ? 'الدرجات (DEG)' : 'الراديان (RAD)'}`);
+        }
+
+        // ==========================================
+        // منطق الإدخال والحساب
+        // ==========================================
+        function updateDisplay() {
+            exprDisplay.textContent = currentExpression || '0';
+            resDisplay.textContent = lastResult;
+            // التمرير التلقائي لنهاية الشاشة
+            exprDisplay.scrollLeft = exprDisplay.scrollWidth;
+            resDisplay.scrollLeft = resDisplay.scrollWidth;
+        }
+
+        function appendText(val) {
+            if (isCalculated) {
+                // إذا تم حساب نتيجة للتو وضغط المستخدم رقماً، نبدأ معادلة جديدة
+                if (/[0-9.]/.test(val)) {
+                    currentExpression = '';
+                }
+                isCalculated = false;
+            }
+            
+            // منع تكرار النقطة العشرية في نفس الرقم
+            if (val === '.') {
+                const parts = currentExpression.split(/[\+\-\×\÷\^\(\)]/);
+                const lastPart = parts[parts.length - 1];
+                if (lastPart.includes('.')) return;
+                if (lastPart === '') currentExpression += '0';
+            }
+
+            currentExpression += val;
+            liveEvaluate();
+            updateDisplay();
+        }
+
+        function appendOperator(op) {
+            if (isCalculated) {
+                isCalculated = false;
+            }
+            if (currentExpression === '' && lastResult !== '0' && lastResult !== 'خطأ') {
+                currentExpression = lastResult;
+            }
+            if (currentExpression === '') {
+                if (op === '-') currentExpression = '-';
+                updateDisplay();
+                return;
+            }
+            // استبدال العامل الحسابي إذا كان آخر حرف هو عامل حسابي بالفعل
+            const lastChar = currentExpression.slice(-1);
+            if (['+', '-', '×', '÷', '^'].includes(lastChar)) {
+                currentExpression = currentExpression.slice(0, -1) + op;
+            } else {
+                currentExpression += op;
+            }
+            updateDisplay();
+        }
+
+        function appendFunc(func) {
+            if (isCalculated) {
+                currentExpression = '';
+                isCalculated = false;
+            }
+            // إضافة علامة ضرب ضمنية إذا سبق الدالة رقم أو قوس مغلق
+            if (currentExpression !== '' && /[0-9\)πe]$/.test(currentExpression)) {
+                currentExpression += '×';
+            }
+            currentExpression += func;
+            updateDisplay();
+        }
+
+        function appendConstant(c) {
+            if (isCalculated) {
+                currentExpression = '';
+                isCalculated = false;
+            }
+            if (currentExpression !== '' && /[0-9\)πe]$/.test(currentExpression)) {
+                currentExpression += '×';
+            }
+            currentExpression += c;
+            liveEvaluate();
+            updateDisplay();
+        }
+
+        function appendPower(pow) {
+            if (isCalculated) isCalculated = false;
+            if (currentExpression === '') currentExpression = '0';
+            currentExpression += `^${pow}`;
+            liveEvaluate();
+            updateDisplay();
+        }
+
+        function toggleSign() {
+            if (isCalculated) {
+                currentExpression = lastResult;
+                isCalculated = false;
+            }
+            if (!currentExpression || currentExpression === '0') return;
+            if (currentExpression.startsWith('-')) {
+                currentExpression = currentExpression.slice(1);
+            } else {
+                currentExpression = '-' + currentExpression;
+            }
+            liveEvaluate();
+            updateDisplay();
+        }
+
+        function backspace() {
+            if (isCalculated) {
+                isCalculated = false;
+            }
+            // حذف الدوال كاملة إذا كانت في النهاية مثل sin(
+            const funcs = ['sin(', 'cos(', 'tan(', 'log(', 'ln(', 'abs(', '√('];
+            for (let f of funcs) {
+                if (currentExpression.endsWith(f)) {
+                    currentExpression = currentExpression.slice(0, -f.length);
+                    liveEvaluate();
+                    updateDisplay();
+                    return;
+                }
+            }
+            currentExpression = currentExpression.slice(0, -1);
+            if (currentExpression === '') {
+                lastResult = '0';
+            } else {
+                liveEvaluate();
+            }
+            updateDisplay();
+        }
+
+        function clearAll() {
+            currentExpression = '';
+            lastResult = '0';
+            isCalculated = false;
+            updateDisplay();
+        }
+
+        // دالة حساب المضروب (Factorial)
+        function factorial(n) {
+            if (n < 0 || !Number.isInteger(n)) return NaN;
+            if (n > 170) return Infinity;
+            if (n === 0 || n === 1) return 1;
+            let res = 1;
+            for (let i = 2; i <= n; i++) res *= i;
+            return res;
+        }
+
+        // محرك تحليل وتقييم المعادلات الرياضية بأمان
+        function evaluateMathExpression(expr) {
+            if (!expr) return 0;
+
+            // إغلاق الأقواس المفتوحة تلقائياً للتقييم المباشر
+            let openParens = (expr.match(/\(/g) || []).length;
+            let closeParens = (expr.match(/\)/g) || []).length;
+            while (openParens > closeParens) {
+                expr += ')';
+                closeParens++;
+            }
+
+            // تحويل الرموز إلى صيغة JavaScript قابلة للتنفيذ
+            let parsed = expr
+                .replace(/×/g, '*')
+                .replace(/÷/g, '/')
+                .replace(/−/g, '-')
+                .replace(/π/g, 'Math.PI')
+                .replace(/\be\b/g, 'Math.E')
+                .replace(/√\(/g, 'Math.sqrt(')
+                .replace(/abs\(/g, 'Math.abs(')
+                .replace(/log\(/g, 'Math.log10(')
+                .replace(/ln\(/g, 'Math.log(')
+                .replace(/\^/g, '**');
+
+            // معالجة النسبة المئوية (مثلاً 50% -> (50/100))
+            parsed = parsed.replace(/(\d+(\.\d+)?)%/g, '($1/100)');
+
+            // معالجة المضروب (مثلاً 5! -> factorial(5))
+            parsed = parsed.replace(/(\d+)!/g, 'factorial($1)');
+
+            // معالجة الدوال المثلثية حسب نظام DEG أو RAD
+            if (angleMode === 'DEG') {
+                parsed = parsed
+                    .replace(/sin\(/g, 'Math.sin((Math.PI/180)*')
+                    .replace(/cos\(/g, 'Math.cos((Math.PI/180)*')
+                    .replace(/tan\(/g, 'Math.tan((Math.PI/180)*');
+            } else {
+                parsed = parsed
+                    .replace(/sin\(/g, 'Math.sin(')
+                    .replace(/cos\(/g, 'Math.cos(')
+                    .replace(/tan\(/g, 'Math.tan(');
+            }
+
+            // التحقق من الأمان لمنع أي حقن برمجي
+            if (/[^0-9+\-*/().MathPIEsqrtabslog10sincostanfactorial\s*]/.test(parsed)) {
+                throw new Error('صيغة غير صالحة');
+            }
+
+            const fn = new Function('factorial', `return (${parsed});`);
+            let result = fn(factorial);
+
+            if (typeof result !== 'number' || isNaN(result)) {
+                throw new Error('خطأ رياضي');
+            }
+            if (!isFinite(result)) {
+                return '∞';
+            }
+
+            // معالجة أخطاء الفاصلة العائمة في JS مثل sin(180) أو 0.1 + 0.2
+            result = Math.round(result * 1e12) / 1e12;
+            return result;
+        }
+
+        // معاينة النتيجة الفورية أثناء الكتابة
+        function liveEvaluate() {
+            try {
+                // تجاهل المعاينة إذا انتهت المعادلة بعامل حسابي
+                if (/[\+\-\×\÷\^\(]$/.test(currentExpression)) return;
+                const val = evaluateMathExpression(currentExpression);
+                lastResult = String(val);
+            } catch (e) {
+                // تجاهل الأخطاء المؤقتة أثناء كتابة المعادلة
+            }
+        }
+
+        // الحساب النهائي عند الضغط على (=)
+        function calculateResult() {
+            if (!currentExpression) return;
+            try {
+                const finalVal = evaluateMathExpression(currentExpression);
+                const formattedResult = String(finalVal);
+                
+                // إضافة العملية إلى السجل
+                addToHistory(currentExpression, formattedResult);
+
+                lastResult = formattedResult;
+                currentExpression = formattedResult === '∞' ? '' : formattedResult;
+                isCalculated = true;
+                updateDisplay();
+            } catch (e) {
+                lastResult = 'خطأ في الصيغة';
+                isCalculated = true;
+                updateDisplay();
+            }
+        }
+
+        // ==========================================
+        // إدارة سجل العمليات (History)
+        // ==========================================
+        function addToHistory(expression, result) {
+            if (expression === result) return;
+            historyItems.unshift({ expression, result, id: Date.now() });
+            if (historyItems.length > 30) historyItems.pop();
+            localStorage.setItem('cyber_calc_history', JSON.stringify(historyItems));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            if (historyItems.length === 0) {
+                historyListEl.innerHTML = `
+                    <div class="text-center text-gray-500 text-sm py-12 flex flex-col items-center gap-2">
+                        <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        <span>لا توجد عمليات مسجلة بعد</span>
+                    </div>`;
+                return;
+            }
+
+            historyListEl.innerHTML = historyItems.map(item => `
+                <div class="group bg-white/[0.03] hover:bg-purple-900/20 border border-white/5 hover:border-purple-500/40 rounded-2xl p-3 transition-all cursor-pointer flex flex-col gap-1" onclick="reuseHistoryItem('${item.result}')">
+                    <div class="flex items-center justify-between gap-2">
+                        <span dir="ltr" class="font-mono text-xs text-gray-400 truncate">${item.expression} =</span>
+                        <button onclick="event.stopPropagation(); copyTextToClipboard('${item.result}')" class="opacity-0 group-hover:opacity-100 px-2 py-0.5 rounded bg-purple-600/30 hover:bg-purple-600 text-[10px] text-purple-200 transition-all">
+                            نسخ
+                        </button>
+                    </div>
+                    <div dir="ltr" class="font-mono text-base font-bold text-purple-300 text-right truncate">
+                        ${item.result}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function reuseHistoryItem(val) {
+            if (currentTab === 'converter') {
+                switchTab('standard');
+            }
+            if (isCalculated) {
+                currentExpression = val;
+                isCalculated = false;
+            } else {
+                currentExpression += val;
+            }
+            lastResult = val;
+            updateDisplay();
+            showToast('تم إدراج النتيجة في الحاسبة');
+        }
+
+        function clearHistory() {
+            historyItems = [];
+            localStorage.removeItem('cyber_calc_history');
+            renderHistory();
+            showToast('تم مسح سجل العمليات');
+        }
+
+        // ==========================================
+        // محول الوحدات (Unit Converter)
+        // ==========================================
+        let currentConvCategory = 'length';
+
+        const unitDefinitions = {
+            length: {
+                units: {
+                    m: { name: 'متر (m)', factor: 1 },
+                    km: { name: 'كيلومتر (km)', factor: 1000 },
+                    cm: { name: 'سنتيمتر (cm)', factor: 0.01 },
+                    mm: { name: 'مليمتر (mm)', factor: 0.001 },
+                    inch: { name: 'بوصة (in)', factor: 0.0254 },
+                    ft: { name: 'قدم (ft)', factor: 0.3048 },
+                    mile: { name: 'ميل (mi)', factor: 1609.344 }
+                },
+                defaultFrom: 'm',
+                defaultTo: 'cm'
+            },
+            weight: {
+                units: {
+                    kg: { name: 'كيلوجرام (kg)', factor: 1 },
+                    g: { name: 'جرام (g)', factor: 0.001 },
+                    mg: { name: 'مليجرام (mg)', factor: 0.000001 },
+                    ton: { name: 'طن متري (t)', factor: 1000 },
+                    lb: { name: 'باوند / رطل (lb)', factor: 0.45359237 },
+                    oz: { name: 'أونصة (oz)', factor: 0.02834952 }
+                },
+                defaultFrom: 'kg',
+                defaultTo: 'g'
+            },
+            temp: {
+                units: {
+                    c: { name: 'مئوية (°C)' },
+                    f: { name: 'فهرنهايت (°F)' },
+                    k: { name: 'كلفن (K)' }
+                },
+                defaultFrom: 'c',
+                defaultTo: 'f'
+            },
+            data: {
+                units: {
+                    b: { name: 'بايت (Byte)', factor: 1 },
+                    kb: { name: 'كيلوبايت (KB)', factor: 1024 },
+                    mb: { name: 'ميجابايت (MB)', factor: 1024 ** 2 },
+                    gb: { name: 'جيجابايت (GB)', factor: 1024 ** 3 },
+                    tb: { name: 'تيرابايت (TB)', factor: 1024 ** 4 }
+                },
+                defaultFrom: 'gb',
+                defaultTo: 'mb'
+            }
+        };
+
+        function setConverterCategory(cat) {
+            currentConvCategory = cat;
+            document.querySelectorAll('.conv-cat-btn').forEach(btn => {
+                btn.className = 'conv-cat-btn py-2.5 px-3 rounded-xl bg-white/5 text-gray-400 hover:text-white font-bold text-sm border border-white/10 transition-all';
+            });
+            document.getElementById(`cat-${cat}`).className = 'conv-cat-btn py-2.5 px-3 rounded-xl bg-purple-600 text-white font-bold text-sm shadow-neon transition-all';
+
+            const fromSelect = document.getElementById('conv-from');
+            const toSelect = document.getElementById('conv-to');
+            const data = unitDefinitions[cat];
+
+            fromSelect.innerHTML = '';
+            toSelect.innerHTML = '';
+
+            for (const [key, info] of Object.entries(data.units)) {
+                fromSelect.add(new Option(info.name, key));
+                toSelect.add(new Option(info.name, key));
+            }
+
+            fromSelect.value = data.defaultFrom;
+            toSelect.value = data.defaultTo;
+            convertUnits();
+        }
+
+        function convertUnits() {
+            const val = parseFloat(document.getElementById('conv-input').value);
+            const from = document.getElementById('conv-from').value;
+            const to = document.getElementById('conv-to').value;
+            const outputEl = document.getElementById('conv-output');
+
+            if (isNaN(val)) {
+                outputEl.textContent = '0';
+                return;
+            }
+
+            let result = 0;
+
+            if (currentConvCategory === 'temp') {
+                // تحويل الحرارة
+                let celsius = val;
+                if (from === 'f') celsius = (val - 32) * 5 / 9;
+                else if (from === 'k') celsius = val - 273.15;
+
+                if (to === 'c') result = celsius;
+                else if (to === 'f') result = (celsius * 9 / 5) + 32;
+                else if (to === 'k') result = celsius + 273.15;
+            } else {
+                // تحويل الوحدات الخطية (الطول، الوزن، البيانات)
+                const units = unitDefinitions[currentConvCategory].units;
+                const baseValue = val * units[from].factor;
+                result = baseValue / units[to].factor;
+            }
+
+            result = Math.round(result * 1e10) / 1e10;
+            outputEl.textContent = result;
+        }
+
+        function swapConverterUnits() {
+            const fromSelect = document.getElementById('conv-from');
+            const toSelect = document.getElementById('conv-to');
+            const temp = fromSelect.value;
+            fromSelect.value = toSelect.value;
+            toSelect.value = temp;
+            convertUnits();
+        }
+
+        // ==========================================
+        // النسخ والإشعارات
+        // ==========================================
+        function copyTextToClipboard(text) {
+            const helper = document.getElementById('clipboard-helper');
+            helper.value = text;
+            helper.select();
+            document.execCommand('copy');
+            showToast(`تم نسخ: ${text}`);
+        }
+
+        function copyResult() {
+            copyTextToClipboard(lastResult);
+        }
+
+        function copyConvertedValue() {
+            const val = document.getElementById('conv-output').textContent;
+            copyTextToClipboard(val);
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2200);
+        }
+
+        // ==========================================
+        // دعم لوحة المفاتيح الكامل (PC Keyboard Support)
+        // ==========================================
+        document.addEventListener('keydown', function(e) {
+            // تجاهل اختصارات الحاسبة إذا كان المستخدم يكتب في حقل محول الوحدات
+            if (currentTab === 'converter') return;
+
+            const key = e.key;
+
+            // تفعيل تأثير الضغط البصري على الزر المطابق
+            const btn = document.querySelector(`[data-key="${key}"]`);
+            if (btn) {
+                btn.classList.add('active-key');
+                setTimeout(() => btn.classList.remove('active-key'), 150);
+            }
+
+            if (/[0-9]/.test(key)) {
+                e.preventDefault();
+                appendText(key);
+            } else if (key === '.') {
+                e.preventDefault();
+                appendText('.');
+            } else if (key === '+') {
+                e.preventDefault();
+                appendOperator('+');
+            } else if (key === '-') {
+                e.preventDefault();
+                appendOperator('-');
+            } else if (key === '*') {
+                e.preventDefault();
+                appendOperator('×');
+            } else if (key === '/') {
+                e.preventDefault();
+                appendOperator('÷');
+            } else if (key === '%') {
+                e.preventDefault();
+                appendText('%');
+            } else if (key === '^') {
+                e.preventDefault();
+                appendText('^');
+            } else if (key === '(' || key === ')') {
+                e.preventDefault();
+                appendText(key);
+            } else if (key === '!') {
+                e.preventDefault();
+                appendText('!');
+            } else if (key === 'Enter' || key === '=') {
+                e.preventDefault();
+                calculateResult();
+            } else if (key === 'Backspace') {
+                e.preventDefault();
+                backspace();
+            } else if (key === 'Escape' || key === 'Delete') {
+                e.preventDefault();
+                clearAll();
+            }
+        });
+    </script>
+</body>
+</html>
